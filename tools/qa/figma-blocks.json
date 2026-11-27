@@ -1,0 +1,495 @@
+[
+  {
+    "name": "home-hero",
+    "path": "/",
+    "node": "7890:5341",
+    "nodes": {
+      "1440": "7890:5341",
+      "1024": "8005:5522",
+      "768": "8010:5539",
+      "390": "8014:5600"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-what",
+    "path": "/",
+    "node": "7876:5343",
+    "note": "Figma shows line 3 still pale (both its rows at 768/390)",
+    "eval": "(() => { const l = document.querySelectorAll('[data-figma=\"7876:5343\"] [data-line]')[2]; l.querySelectorAll('[data-word]').forEach(w => w.style.opacity = '0.18'); const c = l.querySelector('[data-photo-crisp]'); if (c) c.style.clipPath = 'inset(0 50% 0 50%)'; })()",
+    "nodes": {
+      "1440": "7876:5343",
+      "1024": "8005:5565",
+      "768": "8010:5575",
+      "390": "8014:5631"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-process",
+    "path": "/",
+    "node": "7860:5427",
+    "note": "page frame: Build, Run arriving (no squares at 390), bar 843 (1440 px); Figma handle at ≤1024 is 2 px left of the state frames' rule",
+    "eval": "document.querySelector('[data-figma=\"7860:5427\"]').leewardSetState({ stage: 2, arriving: true, bar: 843 })",
+    "nodes": {
+      "1440": "7860:5427",
+      "1024": "8005:5623",
+      "768": "8010:5633",
+      "390": "8014:5689"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-process-survey",
+    "path": "/",
+    "node": "7860:5427",
+    "note": "state 8047:5691",
+    "eval": "document.querySelector('[data-figma=\"7860:5427\"]').leewardSetState({ stage: 0, arriving: false, bar: 8 })",
+    "nodes": {
+      "1440": "8047:5692",
+      "1024": "8083:5722",
+      "768": "8084:5748",
+      "390": "8085:5774"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-process-permit",
+    "path": "/",
+    "node": "7860:5427",
+    "note": "state 8047:5738",
+    "eval": "document.querySelector('[data-figma=\"7860:5427\"]').leewardSetState({ stage: 1, arriving: false, bar: 453 })",
+    "nodes": {
+      "1440": "8047:5739",
+      "1024": "8083:5769",
+      "768": "8084:5795",
+      "390": "8085:5809"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-process-run",
+    "path": "/",
+    "node": "7860:5427",
+    "note": "state 8047:5785",
+    "eval": "document.querySelector('[data-figma=\"7860:5427\"]').leewardSetState({ stage: 3, arriving: false, bar: 1352 })",
+    "nodes": {
+      "1440": "8047:5786",
+      "1024": "8083:5816",
+      "768": "8084:5842",
+      "390": "8085:5844"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-planner",
+    "path": "/",
+    "node": "7860:5385",
+    "nodes": {
+      "1440": "7860:5385",
+      "1024": "8005:5578",
+      "768": "8010:5588",
+      "390": "8014:5644"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-planner-40",
+    "path": "/",
+    "node": "7860:5385",
+    "note": "state 8047:5832",
+    "eval": "(() => { const i = document.querySelector('[data-figma=\"7860:5385\"] input[type=range]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, '40'); i.dispatchEvent(new Event('input', { bubbles: true })); })()",
+    "nodes": {
+      "1440": "8047:5833",
+      "1024": "8083:5863",
+      "768": "8084:5889",
+      "390": "8085:5879"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-neighbours",
+    "path": "/",
+    "node": "7860:5473",
+    "nodes": {
+      "1440": "7860:5473",
+      "1024": "8005:5669",
+      "768": "8010:5679",
+      "390": "8014:5735"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-partners",
+    "path": "/",
+    "node": "7860:5542",
+    "note": "Figma shows Tessel & Co. hovered (100 %)",
+    "eval": "document.querySelectorAll('[data-figma=\"7860:5542\"] [data-logo]')[2].style.opacity='1'",
+    "nodes": {
+      "1440": "7860:5542",
+      "1024": "8005:5745",
+      "768": "8010:5755",
+      "390": "8014:5813"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-footer",
+    "path": "/",
+    "node": "7860:5612",
+    "note": "parallax off (reduced motion)",
+    "nodes": {
+      "1440": "7860:5612",
+      "1024": "8005:5794",
+      "768": "8010:5804",
+      "390": "8014:5862"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "home-footer-focus",
+    "path": "/",
+    "node": "7860:5612",
+    "note": "state 8047:6460 — email focused with name@farm.dk",
+    "eval": "(() => { const i = document.querySelector('[data-figma=\"7860:5612\"] input[type=email]'); const set = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, 'value').set; set.call(i, 'name@farm.dk'); i.dispatchEvent(new Event('input', { bubbles: true })); i.focus(); })()",
+    "nodes": {
+      "1440": "8047:6460",
+      "1024": "8083:5914",
+      "768": "8084:5940",
+      "390": "8085:5930"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-hero",
+    "path": "/wind-parks",
+    "node": "7941:5437",
+    "nodes": {
+      "1440": "7941:5437",
+      "1024": "8005:5839",
+      "768": "8010:5848",
+      "390": "8014:5908"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-map",
+    "path": "/wind-parks",
+    "node": "7941:5750",
+    "note": "page frame: Hedemark Fields hovered",
+    "eval": "document.querySelector('[data-figma=\"7941:5750\"]').leewardSetOpen('Hedemark Fields')",
+    "nodes": {
+      "1440": "7941:5750",
+      "1024": "8005:5872",
+      "768": "8010:5878",
+      "390": "8014:5937"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-map-idle",
+    "path": "/wind-parks",
+    "node": "7941:5750",
+    "note": "state 8047:5884, no hover",
+    "nodes": {
+      "1440": "8047:5884",
+      "1024": "8083:5950",
+      "768": "8084:5976",
+      "390": "8085:5966"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-land-sea",
+    "path": "/wind-parks",
+    "node": "7941:5810",
+    "nodes": {
+      "1440": "7941:5810",
+      "1024": "8005:6071",
+      "768": "8010:6050",
+      "390": "8014:6099"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-right-now",
+    "path": "/wind-parks",
+    "node": "7941:5823",
+    "nodes": {
+      "1440": "7941:5823",
+      "1024": "8005:6108",
+      "768": "8010:6087",
+      "390": "8014:6124"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "parks-footer",
+    "path": "/wind-parks",
+    "node": "7941:5709",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ],
+    "note": "same component as home-footer",
+    "nodes": {
+      "1440": "7941:5709",
+      "1024": "8005:6124",
+      "768": "8010:6103",
+      "390": "8014:6140"
+    }
+  },
+  {
+    "name": "owners-hero",
+    "path": "/landowners",
+    "node": "7942:5454",
+    "nodes": {
+      "1440": "7942:5454",
+      "1024": "8005:6164",
+      "768": "8010:6143",
+      "390": "8014:6183"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-steps",
+    "path": "/landowners",
+    "node": "7942:5767",
+    "note": "page frame: 03 A lease",
+    "eval": "document.querySelector('[data-figma=\"7942:5767\"]').leewardSetStep(2)",
+    "nodes": {
+      "1440": "7942:5767",
+      "1024": "8005:6197",
+      "768": "8010:6173",
+      "390": "8014:6212"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-steps-1",
+    "path": "/landowners",
+    "node": "7942:5767",
+    "note": "state 8047:6086",
+    "eval": "document.querySelector('[data-figma=\"7942:5767\"]').leewardSetStep(0)",
+    "nodes": {
+      "1440": "8047:6086",
+      "1024": "8083:6125",
+      "768": "8084:6141",
+      "390": "8085:6094"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-steps-2",
+    "path": "/landowners",
+    "node": "7942:5767",
+    "note": "state 8047:6194",
+    "eval": "document.querySelector('[data-figma=\"7942:5767\"]').leewardSetStep(1)",
+    "nodes": {
+      "1440": "8047:6194",
+      "1024": "8083:6307",
+      "768": "8084:6304",
+      "390": "8085:6206"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-steps-4",
+    "path": "/landowners",
+    "node": "7942:5767",
+    "note": "state 8047:6304",
+    "eval": "document.querySelector('[data-figma=\"7942:5767\"]').leewardSetStep(3)",
+    "nodes": {
+      "1440": "8047:6304",
+      "1024": "8083:6491",
+      "768": "8084:6469",
+      "390": "8085:6320"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-questions",
+    "path": "/landowners",
+    "node": "7942:5827",
+    "nodes": {
+      "1440": "7942:5827",
+      "1024": "8005:6299",
+      "768": "8010:6275",
+      "390": "8014:6314"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-questions-2",
+    "path": "/landowners",
+    "node": "7942:5827",
+    "note": "2nd open; 1024/390 Figma frames are 26 px taller than the block (empty canvas)",
+    "eval": "document.querySelector('[data-figma=\"7942:5827\"]').leewardSetOpen(1)",
+    "nodes": {
+      "1440": "8047:6417",
+      "1024": "8083:6678",
+      "768": "8084:6637",
+      "390": "8085:6437"
+    },
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ]
+  },
+  {
+    "name": "owners-footer",
+    "path": "/landowners",
+    "node": "7942:5726",
+    "widths": [
+      1440,
+      1024,
+      768,
+      390
+    ],
+    "note": "same component as home-footer",
+    "nodes": {
+      "1440": "7942:5726",
+      "1024": "8005:6341",
+      "768": "8010:6317",
+      "390": "8014:6356"
+    }
+  },
+  {
+    "name": "menu",
+    "path": "/",
+    "node": "site-menu",
+    "selector": "[data-site-menu]",
+    "heights": {
+      "768": 1024,
+      "390": 844
+    },
+    "widths": [
+      768,
+      390
+    ],
+    "nodes": {
+      "768": "8072:5807",
+      "390": "8072:5780"
+    },
+    "eval": "(() => { const m = document.querySelector('[data-site-menu]'); if (m.hasAttribute('inert')) [...document.querySelectorAll('button[aria-controls]')].find(b => b.offsetParent).click(); })()"
+  }
+]

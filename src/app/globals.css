@@ -1,0 +1,824 @@
+/* `source("../")` limits class detection to `src/` (this file lives in src/app).
+   Without it Tailwind v4 scans the whole repo — including obsidian/ and .claude/,
+   where documented class *patterns* like duration-[var(--duration-*)] parse as
+   real candidates and emit CSS warnings. Docs are not a source of utilities. */
+@import "tailwindcss" source("../");
+
+/* Leeward breakpoints — the Kelder grid (ADR-0035): four Figma frames, each
+   scaled with the root font-size over its range (see the `html` block below):
+     ≤ 560 → 390 · 561–768 → 768 · 769–1024 → 1024 · 1025 and up → 1440.
+   Mobile-first `md:` / `lg:` / `xl:` start a frame; Kelder's desktop-first
+   `to-laptop:` / `to-tablet:` / `to-phone:` end one. `>` and `<=` on the same
+   number, as the root's `max-width` steps, so a fractional width (browser zoom)
+   never gets one frame's classes on another frame's root. */
+/* Hover only on desktop with a real pointer — touch/tablet/phone (≤1024) never get hover styles. */
+@custom-variant hover {
+  @media (hover: hover) and (min-width: 1025px) {
+    &:hover {
+      @slot;
+    }
+  }
+}
+
+/* Tailwind's own md / lg / xl are cleared in @theme below and redefined here,
+   in this order, so a wider frame wins the cascade. */
+@custom-variant md (@media (width > 560px));
+@custom-variant lg (@media (width > 768px));
+@custom-variant xl (@media (width > 1024px));
+
+@custom-variant to-laptop (@media (width <= 1024px));
+/* `to-tablet:` applies the 768 frame at 768px and below. Declared after
+   to-laptop so it wins where both match. */
+@custom-variant to-tablet (@media (width <= 768px));
+/* `to-phone:` applies the 390 frame at 560px and below — between 561 and 768
+   the 768 layout scales down. Declared last so it wins. */
+@custom-variant to-phone (@media (width <= 560px));
+
+/* ---------------------------------------------------------------------------
+   TIER 1 — PRIMITIVES  (`--raw-*`)
+   Raw literal values. The only tier allowed to contain a hex/px/ms literal.
+   Never referenced in markup, never bound into @theme. Rename freely.
+   Grammar: --raw-<category>-<name>[-<shade>]
+   See obsidian/frontend/design-system.md → "Token naming convention".
+   --------------------------------------------------------------------------- */
+:root {
+  --raw-color-white: #ffffff;
+  --raw-color-neutral-100: #ededed;
+  --raw-color-neutral-900: #171717;
+  --raw-color-neutral-950: #0a0a0a;
+
+  --raw-radius-sm: 0.5rem;
+  --raw-radius-md: 0.75rem;
+
+  --raw-duration-fast: 150ms;
+  --raw-duration-normal: 250ms;
+
+  /* Leeward · Tokens (Figma WINXFW2nTM7zYwd5dGgm1T, page frames 7860:5331 …). */
+  --raw-color-leeward-page: #f3f5ef;
+  --raw-color-leeward-surface: #ffffff;
+  --raw-color-leeward-surface-soft: #e2f4e9;
+  --raw-color-leeward-field: #bde8cd;
+  --raw-color-leeward-ink: #13241b;
+  --raw-color-leeward-muted: #4e6055;
+  --raw-color-leeward-faint: #8d9f93;
+  --raw-color-leeward-line: #d6dfd7;
+  --raw-color-leeward-deep: #1e3a2b;
+  --raw-color-leeward-deep-2: #152b20;
+  --raw-color-leeward-signal: #e2412b;
+  --raw-color-leeward-on-dark: #ffffff;
+  --raw-color-leeward-on-dark-soft: #dce8e0;
+  --raw-color-leeward-on-dark-muted: #a9beb1;
+  --raw-color-leeward-moss: #4f7f2e;
+  /* Photo shade gradient end (01 Hero 7860:5333). */
+  --raw-color-leeward-shade: rgb(15 31 23 / 0.55);
+  --raw-color-leeward-shade-clear: rgb(15 31 23 / 0);
+  /* Glass: Leeward / Glass blur (Figma radius 32 → CSS 16). */
+  --raw-color-glass-light: rgb(243 245 239 / 0.55);
+  --raw-color-glass-dark: rgb(30 58 43 / 0.4);
+  --raw-color-glass-sheen: rgb(255 255 255 / 0.08);
+  --raw-color-glass-sheen-clear: rgb(255 255 255 / 0);
+  --raw-color-glass-edge: rgb(255 255 255 / 0.22);
+  --raw-blur-glass: 1rem;
+  /* Process photo shade (03 Process 7860:5459). */
+  --raw-color-leeward-photo-shade: rgb(30 58 43 / 0.45);
+  --raw-color-leeward-photo-shade-clear: rgb(30 58 43 / 0);
+  /* Footer photo shade (07 Footer 7860:5614): deep 0 → 85 % over the last 200. */
+  --raw-color-leeward-footer-shade: rgb(30 58 43 / 0.85);
+  /* Footer card glass (7860:5615): deep 55 % (handoff → Контраст). */
+  --raw-color-glass-card: rgb(30 58 43 / 0.55);
+  /* Land or sea shade (03 Land or sea 7961:5500). */
+  --raw-color-leeward-deep-shade: rgb(30 58 43 / 0.7);
+  /* Hero "Scrim · top" (8092:534, 1440 / 1024): page 90 % → 65 % → 0 over 160. */
+  --raw-color-leeward-scrim: rgb(243 245 239 / 0.9);
+  --raw-color-leeward-scrim-mid: rgb(243 245 239 / 0.65);
+  --raw-color-leeward-scrim-clear: rgb(243 245 239 / 0);
+  /* Land or sea's shade (7961:5500): this colour, eased over its first part. */
+  --raw-color-leeward-seam-shade-rgb: 14 28 21;
+
+  /* One spacing unit = one design px of the range's frame (root 16px at the
+     frame's width, scaled with it in between). */
+  --raw-space-unit: 0.0625rem;
+  --raw-radius-leeward: 0.375rem;
+
+  /* Leeward · Responsive (variables, modes 1440 / 1024 / 768 / 390) and the
+     handoff spacing table. Unitless design px per reference frame: Tier 2 picks
+     the range's frame with the --raw-w* weights below, so every reference width
+     gets its exact Figma value and the widths between scale it with the root. */
+  --raw-type-display-size-1440: 180;
+  --raw-type-display-size-1024: 132;
+  --raw-type-display-size-768: 112;
+  --raw-type-display-size-390: 80;
+  --raw-type-display-line-1440: 164;
+  --raw-type-display-line-1024: 120;
+  --raw-type-display-line-768: 104;
+  --raw-type-display-line-390: 74;
+  --raw-type-h1-size-1440: 86;
+  --raw-type-h1-size-1024: 64;
+  --raw-type-h1-size-768: 56;
+  --raw-type-h1-size-390: 40;
+  --raw-type-h1-line-1440: 86;
+  --raw-type-h1-line-1024: 64;
+  --raw-type-h1-line-768: 56;
+  --raw-type-h1-line-390: 40;
+  --raw-type-h2-size-1440: 60;
+  --raw-type-h2-size-1024: 48;
+  --raw-type-h2-size-768: 40;
+  --raw-type-h2-size-390: 32;
+  --raw-type-h2-line-1440: 62;
+  --raw-type-h2-line-1024: 49;
+  --raw-type-h2-line-768: 41;
+  --raw-type-h2-line-390: 33;
+  --raw-type-h3-size-1440: 44;
+  --raw-type-h3-size-1024: 36;
+  --raw-type-h3-size-768: 32;
+  --raw-type-h3-size-390: 28;
+  --raw-type-h3-line-1440: 45;
+  --raw-type-h3-line-1024: 37;
+  --raw-type-h3-line-768: 33;
+  --raw-type-h3-line-390: 29;
+  --raw-type-title-l-size-1440: 28;
+  --raw-type-title-l-size-1024: 26;
+  --raw-type-title-l-size-768: 24;
+  --raw-type-title-l-size-390: 22;
+  --raw-type-title-l-line-1440: 31;
+  --raw-type-title-l-line-1024: 29;
+  --raw-type-title-l-line-768: 27;
+  --raw-type-title-l-line-390: 25;
+  --raw-type-title-m-size-1440: 22;
+  --raw-type-title-m-size-1024: 22;
+  --raw-type-title-m-size-768: 20;
+  --raw-type-title-m-size-390: 20;
+  --raw-type-title-m-line-1440: 26;
+  --raw-type-title-m-line-1024: 26;
+  --raw-type-title-m-line-768: 24;
+  --raw-type-title-m-line-390: 24;
+  --raw-type-body-l-size-1440: 20;
+  --raw-type-body-l-size-1024: 20;
+  --raw-type-body-l-size-768: 18;
+  --raw-type-body-l-size-390: 18;
+  --raw-type-body-l-line-1440: 29;
+  --raw-type-body-l-line-1024: 29;
+  --raw-type-body-l-line-768: 26;
+  --raw-type-body-l-line-390: 26;
+  --raw-type-body-m-size-1440: 17;
+  --raw-type-body-m-size-1024: 17;
+  --raw-type-body-m-size-768: 16;
+  --raw-type-body-m-size-390: 16;
+  --raw-type-body-m-line-1440: 26;
+  --raw-type-body-m-line-1024: 26;
+  --raw-type-body-m-line-768: 24;
+  --raw-type-body-m-line-390: 24;
+  --raw-type-body-s-size-1440: 14;
+  --raw-type-body-s-size-1024: 14;
+  --raw-type-body-s-size-768: 14;
+  --raw-type-body-s-size-390: 14;
+  --raw-type-body-s-line-1440: 21;
+  --raw-type-body-s-line-1024: 21;
+  --raw-type-body-s-line-768: 21;
+  --raw-type-body-s-line-390: 21;
+  --raw-space-margin-1440: 40;
+  --raw-space-margin-1024: 20;
+  --raw-space-margin-768: 20;
+  --raw-space-margin-390: 20;
+  --raw-space-header-1440: 84;
+  --raw-space-header-1024: 84;
+  --raw-space-header-768: 72;
+  --raw-space-header-390: 64;
+  --raw-space-header-title-1440: 60;
+  --raw-space-header-title-1024: 56;
+  --raw-space-header-title-768: 48;
+  --raw-space-header-title-390: 40;
+  --raw-space-label-title-1440: 24;
+  --raw-space-label-title-1024: 24;
+  --raw-space-label-title-768: 20;
+  --raw-space-label-title-390: 16;
+  --raw-space-title-text-1440: 20;
+  --raw-space-title-text-1024: 20;
+  --raw-space-title-text-768: 16;
+  --raw-space-title-text-390: 16;
+  --raw-space-head-content-1440: 64;
+  --raw-space-head-content-1024: 56;
+  --raw-space-head-content-768: 48;
+  --raw-space-head-content-390: 40;
+  --raw-space-section-1440: 128;
+  --raw-space-section-1024: 112;
+  --raw-space-section-768: 96;
+  --raw-space-section-390: 80;
+  --raw-space-pre-footer-1440: 96;
+  --raw-space-pre-footer-1024: 80;
+  --raw-space-pre-footer-768: 64;
+  --raw-space-pre-footer-390: 56;
+  --raw-space-footer-edge-1440: 40;
+  --raw-space-footer-edge-1024: 20;
+  --raw-space-footer-edge-768: 20;
+  --raw-space-footer-edge-390: 20;
+  --raw-space-footer-bottom-1440: 40;
+  --raw-space-footer-bottom-1024: 24;
+  --raw-space-footer-bottom-768: 32;
+  --raw-space-footer-bottom-390: 24;
+  --raw-space-tile-offset-1440: 30;
+  --raw-space-tile-offset-1024: 20;
+  --raw-space-tile-offset-768: 20;
+  --raw-space-tile-offset-390: 20;
+  --raw-space-card-1440: 40;
+  --raw-space-card-1024: 32;
+  --raw-space-card-768: 32;
+  --raw-space-card-390: 24;
+  --raw-tracking-5: -0.05em;
+  --raw-tracking-4: -0.04em;
+  --raw-tracking-3-5: -0.035em;
+  --raw-tracking-3: -0.03em;
+  --raw-tracking-2: -0.02em;
+  --raw-tracking-1: -0.01em;
+
+  /* Motion (handoff → Анимация). */
+  --raw-duration-100: 100ms;
+  --raw-duration-200: 200ms;
+  --raw-duration-300: 300ms;
+  --raw-duration-400: 400ms;
+  --raw-ease-enter: cubic-bezier(0.22, 1, 0.36, 1);
+  --raw-ease-scroll: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   TIER 2 — SEMANTIC  (role names, no namespace prefix)
+   Purpose, not appearance. Always `var(--raw-*)` — never a literal.
+   This is the themeable layer: dark mode overrides happen HERE, which is why
+   these are separate from the @theme bindings below (see the note there).
+   Grammar: --<role>[-<variant>][-<state>]
+   --------------------------------------------------------------------------- */
+:root {
+  --background: var(--raw-color-leeward-page);
+  --foreground: var(--raw-color-leeward-ink);
+
+  --duration-fast: var(--raw-duration-fast);
+  --duration-normal: var(--raw-duration-normal);
+
+  --page: var(--raw-color-leeward-page);
+  --surface: var(--raw-color-leeward-surface);
+  --surface-soft: var(--raw-color-leeward-surface-soft);
+  --field: var(--raw-color-leeward-field);
+  --ink: var(--raw-color-leeward-ink);
+  --muted: var(--raw-color-leeward-muted);
+  --faint: var(--raw-color-leeward-faint);
+  --line: var(--raw-color-leeward-line);
+  --deep: var(--raw-color-leeward-deep);
+  --deep-2: var(--raw-color-leeward-deep-2);
+  --signal: var(--raw-color-leeward-signal);
+  --on-dark: var(--raw-color-leeward-on-dark);
+  --on-dark-soft: var(--raw-color-leeward-on-dark-soft);
+  --on-dark-muted: var(--raw-color-leeward-on-dark-muted);
+  --accent: var(--raw-color-leeward-moss);
+  --shade: var(--raw-color-leeward-shade);
+  --shade-clear: var(--raw-color-leeward-shade-clear);
+  --glass-light: var(--raw-color-glass-light);
+  --glass-dark: var(--raw-color-glass-dark);
+  --glass-card: var(--raw-color-glass-card);
+  --glass-sheen: var(--raw-color-glass-sheen);
+  --glass-sheen-clear: var(--raw-color-glass-sheen-clear);
+  --glass-edge: var(--raw-color-glass-edge);
+  --glass-blur: var(--raw-blur-glass);
+  --photo-shade: var(--raw-color-leeward-photo-shade);
+  --photo-shade-clear: var(--raw-color-leeward-photo-shade-clear);
+  --footer-shade: var(--raw-color-leeward-footer-shade);
+  --deep-shade: var(--raw-color-leeward-deep-shade);
+  /* The footer's shade at 768 (8010:5806). */
+  --footer-shade-eased: linear-gradient(
+    to bottom,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0) 0,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.016) 10%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.066) 20%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.148) 30%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.254) 40%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.373) 50%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.496) 60%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.612) 70%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.709) 80%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.775) 90%,
+    rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.8) 100%
+  );
+  --scrim: var(--raw-color-leeward-scrim);
+  --scrim-mid: var(--raw-color-leeward-scrim-mid);
+  --scrim-clear: var(--raw-color-leeward-scrim-clear);
+  /* Under a menu tile's title, by its height at any tile size: the seam's dark, gone above it. */
+  --menu-shade: linear-gradient(to top, rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.86) 0, rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.72) min(calc(var(--spacing) * 110), 62%), rgb(var(--raw-color-leeward-seam-shade-rgb) / 0.32) min(calc(var(--spacing) * 140), 72%), rgb(var(--raw-color-leeward-seam-shade-rgb) / 0) min(calc(var(--spacing) * 175), 80%));
+  --menu-surface: var(--raw-color-leeward-page);
+  --menu-foreground: var(--raw-color-leeward-ink);
+
+  --space-unit: var(--raw-space-unit);
+
+  /* Grid (handoff → Сетки): margins 40 / 20 / 20 / 20, gutter 20,
+     12 / 12 / 8 / 4 columns. Columns take what the margins and gutters
+     leave: in each range they scale with the frame, past 1920 --vw holds so
+     the grid keeps its 1920 size. --vw is the layout viewport (set from
+     clientWidth in layout.tsx, so a classic scrollbar never makes the page
+     overflow). */
+  --gutter: calc(var(--raw-space-unit) * 20);
+  --col: calc((var(--vw) - 2 * var(--space-margin) - (var(--cols) - 1) * var(--gutter)) / var(--cols));
+  /* Module = column + gutter (115 at 1440, ≈ 84 / 93.5 / 92.5). */
+  --module: calc(var(--col) + var(--gutter));
+  --control-radius: var(--raw-radius-leeward);
+
+  --type-display-size: calc(var(--raw-type-display-size-390) * var(--raw-w390) + var(--raw-type-display-size-768) * var(--raw-w768) + var(--raw-type-display-size-1024) * var(--raw-w1024) + var(--raw-type-display-size-1440) * var(--raw-w1440));
+  --type-display-line: calc(var(--raw-type-display-line-390) * var(--raw-w390) + var(--raw-type-display-line-768) * var(--raw-w768) + var(--raw-type-display-line-1024) * var(--raw-w1024) + var(--raw-type-display-line-1440) * var(--raw-w1440));
+  --type-h1-size: calc(var(--raw-type-h1-size-390) * var(--raw-w390) + var(--raw-type-h1-size-768) * var(--raw-w768) + var(--raw-type-h1-size-1024) * var(--raw-w1024) + var(--raw-type-h1-size-1440) * var(--raw-w1440));
+  --type-h1-line: calc(var(--raw-type-h1-line-390) * var(--raw-w390) + var(--raw-type-h1-line-768) * var(--raw-w768) + var(--raw-type-h1-line-1024) * var(--raw-w1024) + var(--raw-type-h1-line-1440) * var(--raw-w1440));
+  --type-h2-size: calc(var(--raw-type-h2-size-390) * var(--raw-w390) + var(--raw-type-h2-size-768) * var(--raw-w768) + var(--raw-type-h2-size-1024) * var(--raw-w1024) + var(--raw-type-h2-size-1440) * var(--raw-w1440));
+  --type-h2-line: calc(var(--raw-type-h2-line-390) * var(--raw-w390) + var(--raw-type-h2-line-768) * var(--raw-w768) + var(--raw-type-h2-line-1024) * var(--raw-w1024) + var(--raw-type-h2-line-1440) * var(--raw-w1440));
+  --type-h3-size: calc(var(--raw-type-h3-size-390) * var(--raw-w390) + var(--raw-type-h3-size-768) * var(--raw-w768) + var(--raw-type-h3-size-1024) * var(--raw-w1024) + var(--raw-type-h3-size-1440) * var(--raw-w1440));
+  --type-h3-line: calc(var(--raw-type-h3-line-390) * var(--raw-w390) + var(--raw-type-h3-line-768) * var(--raw-w768) + var(--raw-type-h3-line-1024) * var(--raw-w1024) + var(--raw-type-h3-line-1440) * var(--raw-w1440));
+  --type-title-l-size: calc(var(--raw-type-title-l-size-390) * var(--raw-w390) + var(--raw-type-title-l-size-768) * var(--raw-w768) + var(--raw-type-title-l-size-1024) * var(--raw-w1024) + var(--raw-type-title-l-size-1440) * var(--raw-w1440));
+  --type-title-l-line: calc(var(--raw-type-title-l-line-390) * var(--raw-w390) + var(--raw-type-title-l-line-768) * var(--raw-w768) + var(--raw-type-title-l-line-1024) * var(--raw-w1024) + var(--raw-type-title-l-line-1440) * var(--raw-w1440));
+  --type-title-m-size: calc(var(--raw-type-title-m-size-390) * var(--raw-w390) + var(--raw-type-title-m-size-768) * var(--raw-w768) + var(--raw-type-title-m-size-1024) * var(--raw-w1024) + var(--raw-type-title-m-size-1440) * var(--raw-w1440));
+  --type-title-m-line: calc(var(--raw-type-title-m-line-390) * var(--raw-w390) + var(--raw-type-title-m-line-768) * var(--raw-w768) + var(--raw-type-title-m-line-1024) * var(--raw-w1024) + var(--raw-type-title-m-line-1440) * var(--raw-w1440));
+  --type-body-l-size: calc(var(--raw-type-body-l-size-390) * var(--raw-w390) + var(--raw-type-body-l-size-768) * var(--raw-w768) + var(--raw-type-body-l-size-1024) * var(--raw-w1024) + var(--raw-type-body-l-size-1440) * var(--raw-w1440));
+  --type-body-l-line: calc(var(--raw-type-body-l-line-390) * var(--raw-w390) + var(--raw-type-body-l-line-768) * var(--raw-w768) + var(--raw-type-body-l-line-1024) * var(--raw-w1024) + var(--raw-type-body-l-line-1440) * var(--raw-w1440));
+  --type-body-m-size: calc(var(--raw-type-body-m-size-390) * var(--raw-w390) + var(--raw-type-body-m-size-768) * var(--raw-w768) + var(--raw-type-body-m-size-1024) * var(--raw-w1024) + var(--raw-type-body-m-size-1440) * var(--raw-w1440));
+  --type-body-m-line: calc(var(--raw-type-body-m-line-390) * var(--raw-w390) + var(--raw-type-body-m-line-768) * var(--raw-w768) + var(--raw-type-body-m-line-1024) * var(--raw-w1024) + var(--raw-type-body-m-line-1440) * var(--raw-w1440));
+  --type-body-s-size: calc(var(--raw-type-body-s-size-390) * var(--raw-w390) + var(--raw-type-body-s-size-768) * var(--raw-w768) + var(--raw-type-body-s-size-1024) * var(--raw-w1024) + var(--raw-type-body-s-size-1440) * var(--raw-w1440));
+  --type-body-s-line: calc(var(--raw-type-body-s-line-390) * var(--raw-w390) + var(--raw-type-body-s-line-768) * var(--raw-w768) + var(--raw-type-body-s-line-1024) * var(--raw-w1024) + var(--raw-type-body-s-line-1440) * var(--raw-w1440));
+  --space-margin: calc(var(--raw-space-margin-390) * var(--raw-w390) + var(--raw-space-margin-768) * var(--raw-w768) + var(--raw-space-margin-1024) * var(--raw-w1024) + var(--raw-space-margin-1440) * var(--raw-w1440));
+  --space-header: calc(var(--raw-space-header-390) * var(--raw-w390) + var(--raw-space-header-768) * var(--raw-w768) + var(--raw-space-header-1024) * var(--raw-w1024) + var(--raw-space-header-1440) * var(--raw-w1440));
+  --space-header-title: calc(var(--raw-space-header-title-390) * var(--raw-w390) + var(--raw-space-header-title-768) * var(--raw-w768) + var(--raw-space-header-title-1024) * var(--raw-w1024) + var(--raw-space-header-title-1440) * var(--raw-w1440));
+  --space-label-title: calc(var(--raw-space-label-title-390) * var(--raw-w390) + var(--raw-space-label-title-768) * var(--raw-w768) + var(--raw-space-label-title-1024) * var(--raw-w1024) + var(--raw-space-label-title-1440) * var(--raw-w1440));
+  --space-title-text: calc(var(--raw-space-title-text-390) * var(--raw-w390) + var(--raw-space-title-text-768) * var(--raw-w768) + var(--raw-space-title-text-1024) * var(--raw-w1024) + var(--raw-space-title-text-1440) * var(--raw-w1440));
+  --space-head-content: calc(var(--raw-space-head-content-390) * var(--raw-w390) + var(--raw-space-head-content-768) * var(--raw-w768) + var(--raw-space-head-content-1024) * var(--raw-w1024) + var(--raw-space-head-content-1440) * var(--raw-w1440));
+  --space-section: calc(var(--raw-space-section-390) * var(--raw-w390) + var(--raw-space-section-768) * var(--raw-w768) + var(--raw-space-section-1024) * var(--raw-w1024) + var(--raw-space-section-1440) * var(--raw-w1440));
+  --space-pre-footer: calc(var(--raw-space-pre-footer-390) * var(--raw-w390) + var(--raw-space-pre-footer-768) * var(--raw-w768) + var(--raw-space-pre-footer-1024) * var(--raw-w1024) + var(--raw-space-pre-footer-1440) * var(--raw-w1440));
+  --space-footer-edge: calc(var(--raw-space-footer-edge-390) * var(--raw-w390) + var(--raw-space-footer-edge-768) * var(--raw-w768) + var(--raw-space-footer-edge-1024) * var(--raw-w1024) + var(--raw-space-footer-edge-1440) * var(--raw-w1440));
+  --space-footer-bottom: calc(var(--raw-space-footer-bottom-390) * var(--raw-w390) + var(--raw-space-footer-bottom-768) * var(--raw-w768) + var(--raw-space-footer-bottom-1024) * var(--raw-w1024) + var(--raw-space-footer-bottom-1440) * var(--raw-w1440));
+  --space-tile-offset: calc(var(--raw-space-tile-offset-390) * var(--raw-w390) + var(--raw-space-tile-offset-768) * var(--raw-w768) + var(--raw-space-tile-offset-1024) * var(--raw-w1024) + var(--raw-space-tile-offset-1440) * var(--raw-w1440));
+  --space-card: calc(var(--raw-space-card-390) * var(--raw-w390) + var(--raw-space-card-768) * var(--raw-w768) + var(--raw-space-card-1024) * var(--raw-w1024) + var(--raw-space-card-1440) * var(--raw-w1440));
+
+  --type-display-tracking: var(--raw-tracking-5);
+  --type-h1-tracking: var(--raw-tracking-4);
+  --type-h2-tracking: var(--raw-tracking-3-5);
+  --type-h3-tracking: var(--raw-tracking-3);
+  --type-title-l-tracking: var(--raw-tracking-2);
+  --type-title-m-tracking: var(--raw-tracking-1);
+
+  --duration-press: var(--raw-duration-100);
+  --duration-hover: var(--raw-duration-200);
+  --duration-link: var(--raw-duration-300);
+  --duration-small: var(--raw-duration-400);
+  --motion-ease-enter: var(--raw-ease-enter);
+  --motion-ease-scroll: var(--raw-ease-scroll);
+
+  /* Consent UI (cookie banner + preferences modal) — its own roles so it can be
+     dressed in the project's brand without touching the page theme. Re-point
+     these at the project's tokens when the site gets its palette — see
+     obsidian/frontend/components/common.md → "Brand the consent UI". */
+  --consent-surface: var(--background);
+  --consent-text: var(--foreground);
+  --consent-action: var(--foreground);
+  --consent-action-text: var(--background);
+  --consent-radius: var(--raw-radius-md);
+  --consent-radius-control: var(--raw-radius-sm);
+}
+
+/* Ranges — the Kelder grid (ADR-0035): ≤ 560 lays out as 390, 561–768 as 768,
+   769–1024 as 1024, 1025 up as 1440, each frame scaled with the root
+   font-size (the `html` block below). Past 1920 the content stays as at 1920,
+   centred: the root holds, --vw stops there, --vw-full goes on for what runs
+   edge to edge, --edge is the room either side.
+
+   One weight per frame, 1 design px (0.0625rem) for the range's frame and 0
+   for the others, so a token is v390·w390 + v768·w768 + v1024·w1024 + v1440·w1440
+   = the range frame's Figma value, scaled with the root like everything else. */
+:root {
+  --vw: 100vw;
+  --vw-full: 100vw;
+  --edge: calc((var(--vw-full) - var(--vw)) / 2);
+  --cols: 4;
+  --raw-w390: 0.0625rem;
+  --raw-w768: 0rem;
+  --raw-w1024: 0rem;
+  --raw-w1440: 0rem;
+}
+
+@media (width > 560px) {
+  :root {
+    --cols: 8;
+    --raw-w390: 0rem;
+    --raw-w768: 0.0625rem;
+  }
+}
+
+@media (width > 768px) {
+  :root {
+    --cols: 12;
+    --raw-w768: 0rem;
+    --raw-w1024: 0.0625rem;
+  }
+}
+
+@media (width > 1024px) {
+  :root {
+    --raw-w1024: 0rem;
+    --raw-w1440: 0.0625rem;
+  }
+}
+
+/* Past 1920 every block stays as at 1920, centred (90rem = 1920px on the held
+   root); what runs edge to edge is marked data-bleed. */
+main > section:not([data-bleed]) {
+  max-width: 90rem;
+  margin-inline: auto;
+}
+
+/* A pinned block sits inside GSAP's .pin-spacer, so the rule above no longer
+   reaches it and past 1920 it stuck to the left. Centre the spacer instead;
+   !important beats the margin GSAP writes inline on it. */
+main > .pin-spacer:has(> section:not([data-bleed])) {
+  max-width: 90rem;
+  margin-inline: auto !important;
+}
+main > .pin-spacer > section:not([data-bleed]) {
+  max-width: 90rem;
+}
+
+[data-hero-in] {
+  --hero-rows: var(--hero-rows-base);
+}
+@media (width > 560px) {
+  [data-hero-in] {
+    --hero-rows: var(--hero-rows-md);
+  }
+}
+@media (width > 768px) {
+  [data-hero-in] {
+    --hero-rows: var(--hero-rows-lg);
+  }
+}
+@media (width > 1024px) {
+  [data-hero-in] {
+    --hero-rows: var(--hero-rows-xl);
+  }
+}
+
+/* Leeward has no dark theme in the design — the page stays light. */
+
+/* ---------------------------------------------------------------------------
+   THEME BINDINGS — map semantic tokens into Tailwind namespaces.
+   Every entry is exactly `--<tw-namespace>-<role>: var(--<role>)`.
+   `inline` is required: it inlines the var() into each utility, so the
+   dark-mode overrides on the Tier 2 tokens above cascade. Binding a literal
+   here instead would freeze the value and break theming.
+
+   Only these namespaces generate utilities (verified against tailwindcss
+   v4.3.3): --color-* --spacing-* --radius-* --leading-* --tracking-* --text-*
+   --font-* --ease-* --breakpoint-* --container-* --shadow-* --blur-* --animate-*
+   NOTE: there is NO --duration-* namespace in v4 — `duration-fast` compiles to
+   nothing. Durations stay Tier 2 only and are used as duration-[var(--duration-fast)].
+   --------------------------------------------------------------------------- */
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-consent-surface: var(--consent-surface);
+  --color-consent-text: var(--consent-text);
+  --color-consent-action: var(--consent-action);
+  --color-consent-action-text: var(--consent-action-text);
+  --radius-consent: var(--consent-radius);
+  --radius-consent-control: var(--consent-radius-control);
+  --font-sans: var(--font-archivo);
+
+  --spacing: var(--space-unit);
+  /* md / lg / xl are @custom-variant at the top (Kelder thresholds, `>`). */
+  --breakpoint-md: initial;
+  --breakpoint-lg: initial;
+  --breakpoint-xl: initial;
+  --spacing-margin: var(--space-margin);
+  --spacing-gutter: var(--gutter);
+  --spacing-col: var(--col);
+  --spacing-module: var(--module);
+  --spacing-header: var(--space-header);
+  --spacing-header-title: var(--space-header-title);
+  --spacing-label-title: var(--space-label-title);
+  --spacing-title-text: var(--space-title-text);
+  --spacing-head-content: var(--space-head-content);
+  --spacing-section: var(--space-section);
+  --spacing-pre-footer: var(--space-pre-footer);
+  --spacing-footer-edge: var(--space-footer-edge);
+  --spacing-footer-bottom: var(--space-footer-bottom);
+  --spacing-card: var(--space-card);
+  --spacing-tile-offset: var(--space-tile-offset);
+  --radius-control: var(--control-radius);
+  --blur-glass: var(--glass-blur);
+
+  --color-page: var(--page);
+  --color-surface: var(--surface);
+  --color-surface-soft: var(--surface-soft);
+  --color-field: var(--field);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-line: var(--line);
+  --color-deep: var(--deep);
+  --color-deep-2: var(--deep-2);
+  --color-signal: var(--signal);
+  --color-on-dark: var(--on-dark);
+  --color-on-dark-soft: var(--on-dark-soft);
+  --color-on-dark-muted: var(--on-dark-muted);
+  --color-accent: var(--accent);
+  --color-shade: var(--shade);
+  --color-shade-clear: var(--shade-clear);
+  --color-glass-light: var(--glass-light);
+  --color-glass-dark: var(--glass-dark);
+  --color-glass-card: var(--glass-card);
+  --color-glass-sheen: var(--glass-sheen);
+  --color-glass-sheen-clear: var(--glass-sheen-clear);
+  --color-glass-edge: var(--glass-edge);
+  --color-photo-shade: var(--photo-shade);
+  --color-photo-shade-clear: var(--photo-shade-clear);
+  --color-footer-shade: var(--footer-shade);
+  --color-deep-shade: var(--deep-shade);
+  --color-scrim: var(--scrim);
+  --color-scrim-mid: var(--scrim-mid);
+  --color-scrim-clear: var(--scrim-clear);
+  --color-menu-surface: var(--menu-surface);
+  --color-menu-foreground: var(--menu-foreground);
+
+  --text-display: var(--type-display-size);
+  --text-display--line-height: var(--type-display-line);
+  --text-display--letter-spacing: var(--type-display-tracking);
+  --text-h1: var(--type-h1-size);
+  --text-h1--line-height: var(--type-h1-line);
+  --text-h1--letter-spacing: var(--type-h1-tracking);
+  --text-h2: var(--type-h2-size);
+  --text-h2--line-height: var(--type-h2-line);
+  --text-h2--letter-spacing: var(--type-h2-tracking);
+  --text-h3: var(--type-h3-size);
+  --text-h3--line-height: var(--type-h3-line);
+  --text-h3--letter-spacing: var(--type-h3-tracking);
+  --text-title-l: var(--type-title-l-size);
+  --text-title-l--line-height: var(--type-title-l-line);
+  --text-title-l--letter-spacing: var(--type-title-l-tracking);
+  --text-title-m: var(--type-title-m-size);
+  --text-title-m--line-height: var(--type-title-m-line);
+  --text-title-m--letter-spacing: var(--type-title-m-tracking);
+  --text-body-l: var(--type-body-l-size);
+  --text-body-l--line-height: var(--type-body-l-line);
+  --text-body-m: var(--type-body-m-size);
+  --text-body-m--line-height: var(--type-body-m-line);
+  --text-body-s: var(--type-body-s-size);
+  --text-body-s--line-height: var(--type-body-s-line);
+
+  --ease-enter: var(--motion-ease-enter);
+  --ease-scroll: var(--motion-ease-scroll);
+
+  /* Leading floor for clipped TextEngine reveals — see
+     obsidian/frontend/text-engine.md → "Alignment & line-height". */
+  --leading-display: 1.1;
+
+  --ease-entrance: cubic-bezier(0.2, 0, 0, 1);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* `safe center`: a page taller than the viewport starts at the top instead of
+     being centred past the scroll origin (a long page — a privacy policy — lost
+     its back link and title above the top edge with plain `center`). One-screen
+     pages and the 404 stay centred. */
+  justify-content: safe center;
+  height: 100vh;
+  width: 100%;
+}
+
+@layer base {
+  /* Adaptive scaling grid — the same as Kelder's (ADR-0035). Scales the root
+     font-size with the viewport so the rem-based layout (1 design px =
+     0.0625rem) stays proportional. Each breakpoint divides FONT_BASE (16px) by
+     the design base width its range was laid out at:
+       font-size: 16 * 100 / baseWidth  (vw)
+     Above 1920px the root stops growing.
+     Keep in sync with src/components/common/grid/grid.config.ts. */
+  /* Above 1920 the root holds at its 1920 size (21.333px): every block keeps
+     its 1920 layout, centred (90rem), and what is marked data-bleed runs on to
+     the edges, so 4K / 32" monitors don't blow the page up. */
+  html {
+    font-size: calc(1920px * 16 / 1440);
+    font-size: round(nearest, calc(1920px * 16 / 1440), 0.001px);
+    overflow-x: clip;
+  }
+
+  /* 1440 frame: every width up to 1920 scales it proportionally — 14.2px root at 1280,
+     16px at 1440, 21.333px at 1920. */
+  @media (max-width: 1920px) {
+    html {
+      font-size: calc(100vw * 16 / 1440);
+      font-size: round(nearest, calc(100vw * 16 / 1440), 0.001px); /* vw is computed as width × 0.01, so 100vw lands a hair under the width
+         and every box rounds down; round() snaps the root back to 16px at the frame. */
+    }
+  }
+
+  /* 1024 frame: its own layout (`lg:` / `to-laptop:`), scaled from 1024. */
+  @media (max-width: 1024px) {
+    html {
+      font-size: calc(100vw * 16 / 1024);
+      font-size: round(nearest, calc(100vw * 16 / 1024), 0.001px);
+    }
+  }
+
+  /* 768 frame: its own layout (`md:` / `to-tablet:`), scaled from 768. */
+  @media (max-width: 768px) {
+    html {
+      font-size: calc(100vw * 16 / 768);
+      font-size: round(nearest, calc(100vw * 16 / 768), 0.001px);
+    }
+  }
+
+  /* 390 frame: its own layout (base / `to-phone:`), scaled from 390. */
+  @media (max-width: 560px) {
+    html {
+      font-size: calc(100vw * 16 / 390);
+      font-size: round(nearest, calc(100vw * 16 / 390), 0.001px);
+    }
+  }
+
+  body {
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* Handoff → Состояния кнопок: Focus (keyboard) = a 2 px moss outline, 4 off. */
+  :focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 4px;
+  }
+
+  /* The custom cursor (components/common/cursor.tsx) replaces the system one
+     on fine pointers only; text fields keep their caret. */
+  html[data-custom-cursor],
+  html[data-custom-cursor] a,
+  html[data-custom-cursor] button,
+  html[data-custom-cursor] input[type="range"] {
+    cursor: none;
+  }
+}
+
+@layer utilities {
+}
+
+/* Leeward glass (Figma "Leeward / Glass blur", tiles in 01 Hero 7890:5341):
+   a faint top sheen over a tinted fill, behind a 16 px backdrop blur. */
+@utility glass-light {
+  backdrop-filter: blur(var(--glass-blur));
+  background-image:
+    linear-gradient(180deg, var(--glass-sheen), var(--glass-sheen-clear)),
+    linear-gradient(var(--glass-light), var(--glass-light));
+}
+
+@utility glass-card {
+  backdrop-filter: blur(var(--glass-blur));
+  background-image:
+    linear-gradient(180deg, var(--glass-sheen), var(--glass-sheen-clear)),
+    linear-gradient(var(--glass-card), var(--glass-card));
+}
+
+@utility glass-dark {
+  backdrop-filter: blur(var(--glass-blur));
+  background-image:
+    linear-gradient(180deg, var(--glass-sheen), var(--glass-sheen-clear)),
+    linear-gradient(var(--glass-dark), var(--glass-dark));
+}
+
+/* Display word on a photo (03 Process 7860:5460): white down to the baseline,
+   then dissolving to nothing at the end of the descenders, so the tails of
+   y / g / p fade out inside the photo instead of being cut by its edge.
+   Archivo's box is 0.8778em ascent + 0.2111em descent; the baseline sits
+   --fade-base above the line box's foot; the padding makes room for a 0.21em
+   tail below the baseline, and the fade runs over exactly that tail. */
+@utility text-fade-on-dark {
+  --fade-base: calc(0.2111em + (var(--type-display-line) - 1.0889em) / 2);
+  --fade-tail: 0.21em;
+  padding-bottom: calc(var(--fade-tail) - var(--fade-base));
+  /* The clip paints only inside the box, and the tight tracking pulls the box
+     in over the last glyph: give that width back or its right edge is cut. */
+  padding-right: calc(var(--type-display-tracking) * -1);
+  color: transparent;
+  background-clip: text;
+  background-image: linear-gradient(
+    180deg,
+    var(--on-dark) 0%,
+    var(--on-dark) calc(100% - var(--fade-tail)),
+    color-mix(in srgb, var(--on-dark) 93%, transparent) calc(100% - var(--fade-tail) * 0.8),
+    color-mix(in srgb, var(--on-dark) 75%, transparent) calc(100% - var(--fade-tail) * 0.6),
+    color-mix(in srgb, var(--on-dark) 48%, transparent) calc(100% - var(--fade-tail) * 0.4),
+    color-mix(in srgb, var(--on-dark) 20%, transparent) calc(100% - var(--fade-tail) * 0.2),
+    transparent 100%
+  );
+}
+
+/* Chrome counts the letter-spacing after a text's last glyph; Figma doesn't,
+   so its text boxes are one tracking wider. Where a box's width positions
+   its neighbours (centred lines, inline photos) this adds that back. */
+@utility trail-h1 {
+  padding-inline-end: calc(var(--type-h1-tracking) * -1);
+}
+
+@utility trail-h2 {
+  padding-inline-end: calc(var(--type-h2-tracking) * -1);
+}
+
+/* The glass tile inside a glass card (07 Footer 7860:5631): Chrome gives a
+   backdrop-filter nested in another one only the card's own content, so the
+   tile keeps the tint and lets the card's blur show through, as Figma draws it. */
+@utility glass-dark-tint {
+  background-image:
+    linear-gradient(180deg, var(--glass-sheen), var(--glass-sheen-clear)),
+    linear-gradient(var(--glass-dark), var(--glass-dark));
+}
+
+/* Per-breakpoint values set as --*-base / -md / -lg / -xl custom properties
+   (src/lib/breakpoints.ts): a layer shown only at some breakpoints, and a
+   photo crop box that differs per reference frame. */
+.bp-show {
+  display: var(--show-base);
+}
+
+.bp-crop {
+  left: var(--crop-l-base);
+  top: var(--crop-t-base);
+  width: var(--crop-w-base);
+  height: var(--crop-h-base);
+}
+/* Figma's crop stretches the fill to the box; an uncropped fill covers. */
+.bp-crop > img {
+  object-fit: var(--fit-base);
+}
+
+@media (width > 560px) {
+  .bp-show {
+    display: var(--show-md);
+  }
+  .bp-crop {
+    left: var(--crop-l-md);
+    top: var(--crop-t-md);
+    width: var(--crop-w-md);
+    height: var(--crop-h-md);
+  }
+  /* Figma's crop stretches the fill to the box; an uncropped fill covers. */
+  .bp-crop > img {
+    object-fit: var(--fit-md);
+  }
+}
+
+@media (width > 768px) {
+  .bp-show {
+    display: var(--show-lg);
+  }
+  .bp-crop {
+    left: var(--crop-l-lg);
+    top: var(--crop-t-lg);
+    width: var(--crop-w-lg);
+    height: var(--crop-h-lg);
+  }
+  /* Figma's crop stretches the fill to the box; an uncropped fill covers. */
+  .bp-crop > img {
+    object-fit: var(--fit-lg);
+  }
+}
+
+@media (width > 1024px) {
+  .bp-show {
+    display: var(--show-xl);
+  }
+  .bp-crop {
+    left: var(--crop-l-xl);
+    top: var(--crop-t-xl);
+    width: var(--crop-w-xl);
+    height: var(--crop-h-xl);
+  }
+  /* Figma's crop stretches the fill to the box; an uncropped fill covers. */
+  .bp-crop > img {
+    object-fit: var(--fit-xl);
+  }
+}
+
+/* Module grid (01 Hero tiles): the leading offset (30 at 1440, 20 below),
+   N modules flush, and whatever is left to the right edge — the edge tiles
+   span into both, so they reach the screen edges. */
+@utility grid-cols-tiles-* {
+  grid-template-columns: var(--space-tile-offset) repeat(--value(integer), var(--module)) 1fr;
+}
+
+@layer components {
+}
+
+/* The consent banner is server-rendered (it paints with the page — it is the
+   phone's LCP element). Hidden before paint for a visitor who already chose
+   (`Cookie/consent-flag.ts`) and on the robot form, which has no visitor to
+   ask. Outside any layer and selector list on purpose. */
+/* The preloader: once a session (lib/preloader.ts), never for robots. */
+html[data-preloaded] [data-preloader],
+html:has(meta[name="x-robot-view"]) [data-preloader] {
+  display: none;
+}
+
+html[data-consent] [data-cookie-banner],
+html:has(meta[name="x-robot-view"]) [data-cookie-banner] {
+  display: none;
+}

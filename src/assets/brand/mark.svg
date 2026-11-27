@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 52" fill="none">
+  <!-- Leeward logo square (Figma 8072:34): ink 52, radius 6, the pinwheel mark white at 10 / 10. -->
+  <rect width="52" height="52" rx="6" fill="#13241b"/>
+  <g transform="translate(10 10)" fill="#ffffff">
+    <ellipse cx="21.6332" cy="9.80208" rx="3.31769" ry="7.18833" transform="rotate(15 21.6332 9.80208)"/>
+    <ellipse cx="22.0828" cy="22.5716" rx="3.31769" ry="7.18833" transform="rotate(135 22.0828 22.5716)"/>
+    <ellipse cx="10.7996" cy="16.5755" rx="3.31769" ry="7.18833" transform="rotate(-105 10.7996 16.5755)"/>
+  </g>
+</svg>
