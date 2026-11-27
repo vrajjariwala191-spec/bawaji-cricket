@@ -1,161 +1,87 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, type CSSProperties } from "react";
+import { useRef } from "react";
 
-import { useRobot } from "@/components/common/robot-view";
 import { SectionLabel } from "@/components/ui/section-label";
 import type { homeWhatWeDo } from "@/data/mocks/home";
 import { useGsap } from "@/hooks/use-gsap";
-import { fl } from "@/lib/breakpoints";
-import { duration, gsap } from "@/lib/gsap";
+import { duration, EASE_ENTER, gsap } from "@/lib/gsap";
 
 export interface WhatWeDoProps {
   content: typeof homeWhatWeDo;
 }
 
-/** Figma per frame (1440 / 1024 / 768 / 390): 7876:5343 · 8005:5565 · 8010:5575 · 8014:5631. */
-const PHOTO_W = fl(150, 112, 97, 69);
-const PHOTO_H = fl(72, 54, 47, 34);
-/** Text → photo → text. */
-const PHOTO_GAP = fl(20, 15, 12, 10);
-/** Row top → photo top. */
-const PHOTO_TOP = fl(8, 5, 5, 3);
-/** Row to row (line + the gap between rows: 86 + 10, 64 + 8, 56 + 8, 40 + 6). */
-const ROW_STEP = fl(96, 72, 64, 46);
-/** Half the gap between rows: the leading the rows' line box adds above and below. */
-const HALF_GAP = [5, 4, 4, 3] as const;
-
-const SHAPE = {
-  pill: { width: PHOTO_W, radius: "rounded-full", cols: 6 },
-  rect: { width: PHOTO_W, radius: "", cols: 6 },
-  circle: { width: PHOTO_H, radius: "rounded-full", cols: 3 },
-} as const;
-
-/** The veil's rows of modules; its columns are per shape. */
-const VEIL_ROWS = 3;
-
-/** Words not yet reached by the scroll (Figma: line 3 at .18, its photo at .3). */
-const PALE = 0.18;
-const PHOTO_PALE = 0.3;
-
-const Words = ({ text, pale, className = "" }: { text: string; pale: boolean; className?: string }) => (
-  <span className={className}>
-    {text.split(" ").map((word, i) => (
-      <span key={i}>
-        {i > 0 && " "}
-        <span data-word style={pale ? { opacity: PALE } : undefined}>
-          {word}
-        </span>
-      </span>
-    ))}
-  </span>
-);
-
-/** 02 What we do — Figma 7876:5343. */
 export const WhatWeDo = ({ content }: WhatWeDoProps) => {
   const ref = useRef<HTMLElement>(null);
-  const robot = useRobot();
 
   useGsap(ref, ({ reduced, touch }) => {
+    if (reduced) return;
     const root = ref.current;
     if (!root) return;
-    const lines = gsap.utils.toArray<HTMLElement>("[data-line]", root);
 
-    if (reduced) {
-      gsap.set(root.querySelectorAll("[data-word]"), { opacity: 1 });
-      return;
-    }
+    const lines = root.querySelectorAll("[data-offer-line]");
+    if (!lines.length) return;
 
-    lines.forEach((line) => {
-      const words = line.querySelectorAll("[data-word]");
-      const veil = line.querySelectorAll("[data-photo-veil]");
-      gsap.set(words, { opacity: PALE });
-      gsap.set(veil, { opacity: 1 - PHOTO_PALE });
-      // Words darken as the line climbs to the middle of the screen.
-      gsap.to(words, {
-        opacity: 1,
-        ease: "none",
-        stagger: 0.1,
-        scrollTrigger: { trigger: line, start: "top 75%", end: "center 50%", scrub: true },
-      });
-      // Once the line is dark, the veil's modules drop out in random order.
-      gsap.to(veil, {
-        opacity: 0,
-        duration: 0.01,
-        ease: "none",
-        stagger: { amount: duration(600, touch), from: "random" },
-        scrollTrigger: {
-          trigger: line,
-          start: "center 50%",
-          toggleActions: "play none none reverse",
-        },
-      });
+    gsap.from(lines, {
+      opacity: 0.3,
+      y: 25,
+      stagger: 0.15,
+      duration: duration(600, touch),
+      ease: EASE_ENTER,
+      scrollTrigger: {
+        trigger: root,
+        start: "top 80%",
+        end: "center 50%",
+        scrub: 0.5,
+      },
     });
-
   });
-
-  const [h1, h2, h3, h4] = HALF_GAP;
 
   return (
     <section
       ref={ref}
-      data-figma="7876:5343"
+      id="what-we-do"
       aria-labelledby="what-we-do-title"
-      className="mt-section flex flex-col items-center"
+      className="mt-section flex flex-col items-center px-4 md:px-margin"
     >
       <SectionLabel>{content.label}</SectionLabel>
-      {/* Inline rows: the line box is one row step, so its half-leading is
-          taken back above the first row and below the last. */}
+
       <h2
         id="what-we-do-title"
-        className="text-center text-h1 font-medium text-ink"
-        style={{
-          lineHeight: ROW_STEP,
-          marginTop: `calc(var(--space-label-title) - ${fl(h1, h2, h3, h4)})`,
-          marginBottom: `calc(${fl(h1, h2, h3, h4)} * -1)`,
-        }}
+        className="mt-6 md:mt-8 flex flex-col items-center text-center text-ink max-w-5xl mx-auto"
       >
-        {content.lines.map((line) => {
+        {content.lines.map((line, idx) => {
           const [head, tail] = line.before;
-          const shape = SHAPE[line.photo.shape];
           return (
-            <span key={head} data-line className="block whitespace-nowrap">
-              {/* 768 breaks after the head; it ends its row there. */}
-              <Words text={head} pale={!robot} className="md:to-tablet:trail-h1" />{" "}
-              <br className="hidden md:to-tablet:inline" />
-              <Words text={tail} pale={!robot} className="trail-h1" />
-              {/* 390 breaks before the photo, which then starts its row. */}
-              <br className="md:hidden" />
+            <span
+              key={idx}
+              data-offer-line
+              className="my-1.5 md:my-3 flex flex-wrap items-center justify-center gap-x-2.5 gap-y-1.5 md:gap-x-4 md:gap-y-2 text-2xl sm:text-3xl md:text-5xl lg:text-[4rem] font-medium leading-[1.2] md:leading-[1.18] tracking-tight transition-opacity duration-300"
+            >
+              <span>{head}</span>
+              <span>{tail}</span>
+
+              {/* Inline Photo Badge */}
               <span
-                data-photo
-                className={`relative inline-block overflow-hidden align-top md:ms-(--gap) ${shape.radius}`}
-                style={
-                  {
-                    "--gap": PHOTO_GAP,
-                    width: shape.width,
-                    height: PHOTO_H,
-                    marginTop: `calc(${PHOTO_TOP} + ${fl(h1, h2, h3, h4)})`,
-                    marginInlineEnd: PHOTO_GAP,
-                  } as CSSProperties
-                }
+                className={`relative inline-flex overflow-hidden align-middle shrink-0 border border-ink/15 shadow-sm transition-transform duration-300 hover:scale-105 ${
+                  line.photo.shape === "circle"
+                    ? "size-8 sm:size-10 md:size-14 lg:size-16 rounded-full"
+                    : line.photo.shape === "pill"
+                    ? "w-14 h-8 sm:w-18 sm:h-10 md:w-28 md:h-14 lg:w-36 lg:h-16 rounded-full"
+                    : "w-14 h-8 sm:w-18 sm:h-10 md:w-28 md:h-14 lg:w-36 lg:h-16 rounded-xl"
+                }`}
               >
-                <Image src={line.photo.src} alt="" fill sizes="(min-width: 1441px) 10.42vw, 150px" className="object-cover" />
-                {/* The page colour over the photo reads as the photo at PHOTO_PALE. */}
-                <span
-                  aria-hidden="true"
-                  className="absolute inset-0 grid"
-                  style={{
-                    gridTemplateColumns: `repeat(${shape.cols}, 1fr)`,
-                    gridTemplateRows: `repeat(${VEIL_ROWS}, 1fr)`,
-                  }}
-                >
-                  {Array.from({ length: shape.cols * VEIL_ROWS }, (_, i) => (
-                    <span key={i} data-photo-veil className="bg-page opacity-0" />
-                  ))}
-                </span>
+                <Image
+                  src={line.photo.src}
+                  alt=""
+                  fill
+                  sizes="(max-width: 768px) 80px, 160px"
+                  className="object-cover"
+                />
               </span>
-              <Words text={line.after} pale={!robot} className="trail-h1" />
+
+              <span className="text-muted">{line.after}</span>
             </span>
           );
         })}
