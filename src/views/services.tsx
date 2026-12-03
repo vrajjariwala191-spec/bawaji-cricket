@@ -11,34 +11,35 @@ import {
   siteMenu,
   siteFooter,
 } from "@/data/mocks/site";
+import { contact, whatsappWith } from "@/data/mocks/contact";
 
 const SERVICES_LIST = [
   {
     icon: "/bawaji/flash.png",
-    tag: "Floodlit Venue",
-    title: "BEST NIGHT CRICKET GROUNDS IN SURAT",
-    desc: "Bawaji Cricket Ground is renowned as one of Surat's premier destinations for night cricket. Equipped with high-quality floodlights and maintained for optimal visibility and performance, Bawaji provides a professional playing experience after sunset. Whether it's a casual game with friends or an intense tournament, this ground ensures that players enjoy top-notch facilities for an unforgettable night cricket experience.",
+    tag: "Day Matches",
+    title: "DAY CRICKET GROUND IN ICCHAPORE, SURAT",
+    desc: "J & S Cricket Ground is an open, well-kept ground for day cricket on Hazira Road. Matches run from early morning until 7 PM, so whether it's a casual game with friends or an intense tournament fixture, you play in full daylight on a properly prepared pitch.",
     photo: "/bawaji/gallery/banner-02.webp",
   },
   {
     icon: "/bawaji/stadium.png",
-    tag: "7 Pitches Facility",
-    title: "ONE LOCATION, MULTIPLE GROUNDS",
-    desc: "At Bawaji Cricket Ground, players have access to multiple well-maintained cricket pitches all within the same location in Bhatpore. This unique setup allows for the simultaneous hosting of multiple games or events, making it ideal for tournaments or group outings. With each pitch providing ample space and professional upkeep, Bawaji Cricket Ground caters to all cricket enthusiasts, ensuring there's always room for more cricket.",
+    tag: "Practice Sessions",
+    title: "PRACTICE SESSIONS & FRIENDLY GAMES",
+    desc: "Teams and clubs use J & S Cricket Ground for regular practice and weekend friendlies. Players on Google describe it as a well-maintained ground suitable for local matches and practice, rated 4.4 from 254 reviews.",
     photo: "/bawaji/gallery/bawaji-02.webp",
   },
   {
     icon: "/bawaji/cricket-bat.png",
     tag: "Match Bookings",
     title: "GROUND BOOKING FOR MATCHES AND TOURNAMENTS",
-    desc: "Tournament Hosting: Bawaji Cricket Ground frequently hosts cricket tournaments, leagues, and various local club matches. It accommodates both league-style and one-off matches, catering to clubs, corporate events, and cricket leagues looking for a reliable, championship-grade venue.",
+    desc: "Tournament Hosting: J & S Cricket Ground hosts local cricket tournaments and club matches. It accommodates both league-style and one-off matches, catering to clubs, corporate teams, and groups of friends looking for a reliable venue in Icchapore.",
     photo: "/bawaji/gallery/bawaji-01.webp",
   },
   {
     icon: "/bawaji/c1.png",
     tag: "Turnkey Logistics",
     title: "EVENT HOSTING SUPPORT",
-    desc: "Organizational Support: Ground management offers full logistical support for setting up events, including assistance with match scheduling, refereeing and umpiring panels, and professional maintenance of the pitch between matches.",
+    desc: "Organizational Support: Ground management helps you set up your event, including match scheduling and maintenance of the pitch between matches.",
     photo: "/bawaji/gallery/banner-01.webp",
   },
 ];
@@ -99,9 +100,9 @@ export const ServicesView = () => {
 
                 <div className="mt-8 border-t border-line pt-6">
                   <a
-                    href={`https://wa.me/917698879775?text=${encodeURIComponent(
-                      `Hi Bawaji Cricket Ground! I am interested in inquiring about ${service.title}. Please provide more details and available slots.`
-                    )}`}
+                    href={whatsappWith(
+                      `Hi J & S Cricket Ground! I am interested in inquiring about ${service.title}. Please provide more details and available slots.`
+                    )}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-deep py-3 text-body-s font-semibold text-white transition-colors hover:bg-deep-2"
@@ -116,25 +117,25 @@ export const ServicesView = () => {
           {/* Bottom WhatsApp Strip */}
           <div className="mt-20 rounded-3xl border border-line bg-surface-soft p-8 text-center sm:p-12">
             <h2 className="text-h2 font-medium text-ink">
-              Ready to host your match at Bawaji?
+              Ready to host your match at J &amp; S?
             </h2>
             <p className="mx-auto mt-3 max-w-xl text-body-m text-muted">
-              Call or WhatsApp our ground booking desk directly for instant slot confirmation, tournament packages, and custom inquiries.
+              Call or WhatsApp the ground directly for slot confirmation, tournament bookings, and custom inquiries.
             </p>
             <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
               <a
-                href="https://wa.me/917698879775"
+                href={contact.whatsappHref}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center gap-2 rounded-xl bg-deep px-8 py-4 text-body-s font-semibold text-white transition-colors hover:bg-deep-2"
               >
-                <span>💬 WhatsApp: 7698879775</span>
+                <span>💬 WhatsApp: {contact.whatsappLabel}</span>
               </a>
               <a
-                href="tel:9825134581"
+                href={contact.phoneHref}
                 className="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-8 py-4 text-body-s font-semibold text-ink transition-colors hover:bg-surface-soft"
               >
-                <span>📞 Call: 9825134581</span>
+                <span>📞 Call: {contact.phone}</span>
               </a>
             </div>
           </div>

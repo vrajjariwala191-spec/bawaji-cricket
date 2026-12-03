@@ -307,7 +307,7 @@ export const SiteMenu = ({ content, cta }: SiteMenuProps) => {
         className={`fixed inset-x-0 top-0 z-30 flex h-dvh flex-col bg-menu-surface pb-[env(safe-area-inset-bottom)] text-menu-foreground opacity-0 lg:hidden ${open ? "" : "pointer-events-none invisible"}`}
       >
         <div className="flex h-header shrink-0 items-center justify-between px-margin">
-          <Link href="/" aria-label="Bawaji Cricket Ground — home" onClick={onLink} data-cursor-plain className="text-ink">
+          <Link href="/" aria-label="J & S Cricket Ground — home" onClick={onLink} data-cursor-plain className="text-ink">
             <Logo className="hidden h-32 w-137 md:block" />
             <span className="md:hidden">
               <LogoSquare />

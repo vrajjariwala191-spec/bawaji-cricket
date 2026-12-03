@@ -1,4 +1,6 @@
-// Home — Bawaji Cricket Grounds content mapped to Leeward Design System.
+// Home — J & S Cricket Ground content mapped to Leeward Design System.
+
+import { contact } from "./contact";
 
 const POSTER = "/bawaji/gallery/banner-02.webp";
 const PHOTO_ASPECT = 1920 / 1200;
@@ -8,8 +10,8 @@ const HERO_FILM = {
 } as const;
 
 export const homeHero = {
-  title: ["Premier Turf.", "Floodlit Nights."],
-  lead: "Surat's premier cricket complex — 7 dedicated tournament grounds near Tapovan Farms, Bhatpore.",
+  title: ["Open Turf.", "Match Days."],
+  lead: "An open cricket ground on Hazira Road, Icchapore, Surat — for matches, practice and local tournaments.",
   photo: {
     xl: { src: POSTER, aspect: PHOTO_ASPECT, crop: [0, 0, 100, 100], film: HERO_FILM },
     lg: { src: POSTER, aspect: PHOTO_ASPECT, crop: [-22.27, -1.89, 120, 100], film: HERO_FILM },
@@ -17,11 +19,11 @@ export const homeHero = {
     base: { src: POSTER, aspect: PHOTO_ASPECT, crop: [-190.67, 0, 311.79, 100], film: HERO_FILM },
   },
   facts: {
-    parks: { label: "Dedicated grounds", value: "7" },
-    homes: { label: "Matches a year", value: "1,200+" },
-    first: { label: "Floodlights", value: "500 Lux" },
+    parks: { label: "Google rating", value: contact.rating },
+    homes: { label: "Google reviews", value: contact.reviews },
+    first: { label: "Open until", value: contact.closes },
   },
-  live: { label: "Grounds ready now" },
+  live: { label: "Ground ready now" },
 } as const;
 
 export const homeWhatWeDo = {
@@ -38,13 +40,13 @@ export const homeWhatWeDo = {
       photo: { src: "/bawaji/gallery/bawaji-01.webp", shape: "pill" },
     },
     {
-      before: ["power night matches", "under"],
-      after: "floodlights,",
+      before: ["run day matches", "from"],
+      after: "sunrise,",
       photo: { src: "/bawaji/gallery/banner-02.webp", shape: "rect" },
     },
     {
-      before: ["and host tournaments", "across"],
-      after: "7 grounds.",
+      before: ["and host tournaments", "in"],
+      after: "Icchapore.",
       photo: { src: "/bawaji/gallery/cricket-03.webp", shape: "circle" },
     },
   ],
@@ -58,27 +60,26 @@ export const homeProcess = {
       name: "Pitch",
       photo: "/bawaji/gallery/bawaji-01.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
-      text: "Pitch selection from 7 grounds: natural red clay or black soil wickets, rolled and prepped for reliable match bounce.",
+      text: "The wicket is rolled and marked before every booking, prepped for reliable match bounce.",
     },
     {
-      name: "Lights",
+      name: "Setup",
       photo: "/bawaji/gallery/banner-02.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
-      text: "High-mast LED floodlight towers power up with 500+ lux illumination, boundary ropes calibrated to 70m.",
+      text: "Stumps, boundary markers and the outfield are set before the first ball is bowled.",
     },
     {
       name: "Play",
       photo: "/bawaji/gallery/cricket-05.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
-      text: "Toss, live digital scoring, panel umpires, and tournament leather balls for high-octane cricket under the night sky.",
-      breaks: { xl: ["Toss, live", "under the"], lg: ["Toss, live", "under the"] },
+      text: "Toss, scoring and full-length games for clubs, friends and tournaments, from early morning until 7 PM.",
+      breaks: { xl: ["Toss, scoring"], lg: ["Toss, scoring"] },
     },
     {
       name: "Care",
       photo: "/bawaji/gallery/banner-01.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
-      text: "Post-match presentation, turf hydration, and tandem rolling. Every ground is kept in peak tournament condition.",
-      breaks: { lg: ["presentation,"] },
+      text: "After play the turf is watered and rolled, so the ground stays in good match condition.",
     },
   ],
 } as const;
@@ -86,40 +87,40 @@ export const homeProcess = {
 export const homePlanner = {
   label: "Match & slot planner",
   title: ["Your match", "keeps playing."],
-  lead: "Select your match format and see what fits. Tournament overs, boundary dimensions, floodlight slots, and instant WhatsApp booking.",
+  lead: "Select your match format and see what fits. Tournament overs, day slots, and quick WhatsApp booking.",
   sizeLabel: "Match format (Overs)",
   rows: { overs: "Match format", boundary: "Boundary dimension", slot: "Estimated slot rate" },
-  boundary: "70m (Calibrated)",
+  boundary: "Confirmed on booking",
   ratePerOver: 250,
   defaultOvers: 20,
-  cta: { label: "Book a ground slot on WhatsApp", href: "https://wa.me/917698879775" },
+  cta: { label: "Book a ground slot on WhatsApp", href: contact.whatsappHref },
   note: ["Slot rates are estimates.", "Confirmed on WhatsApp with our ground desk."],
   map: "/assets/home-planner/field-map.webp",
 } as const;
 
 export const homeNeighbours = {
   label: "The facility",
-  title: "Playing at Bawaji Grounds.",
+  title: "Playing at J & S Ground.",
   birds: {
-    title: "Best night cricket in Surat.",
-    text: "Equipped with high-intensity floodlights for crystal-clear ball tracking under the night sky.",
+    title: "Early starts, full days.",
+    text: "Open from early morning until 7 PM. The morning slots are the busiest, so book ahead.",
     photo: "/bawaji/gallery/banner-02.webp",
   },
   village: {
-    title: "One location, 7 grounds.",
-    text: "Multiple tournament pitches within one complex in Bhatpore. Room for simultaneous league matches.",
+    title: "Rated 4.4 by players.",
+    text: "254 Google reviews call it a well-maintained ground for local matches and practice.",
     photo: "/bawaji/gallery/bawaji-02.webp",
   },
   distance: {
-    title: "Bhatpore, near Tapovan.",
-    text: "Conveniently located in Surat with dedicated team dugouts, parking, and spectator pavilions.",
+    title: "Icchapore, on Hazira Road.",
+    text: "Opposite Chamunda Temple on Hazira Road, easy to reach from anywhere in Surat.",
     label: "Surat",
   },
 } as const;
 
 export const homePartners = {
   label: "Tournaments & Partners",
-  title: "Who plays at Bawaji.",
+  title: "Who plays at J & S.",
   logos: [
     { name: "SURAT CRICKET LEAGUE", tag: "SCL T20", style: "font-black tracking-[0.16em]" },
     { name: "RELIANCE CUP", tag: "ANNUAL TROPHY", style: "font-serif font-bold tracking-[0.12em]" },

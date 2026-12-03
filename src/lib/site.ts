@@ -47,21 +47,21 @@ const vercelProduction = serverEnv.VERCEL_PROJECT_PRODUCTION_URL;
 
 export const siteConfig = {
   /** The brand, exactly as the logo writes it. */
-  name: "Bawaji Cricket Grounds",
+  name: "J & S Cricket Ground",
   /**
    * The home page's `<title>`: the brand + what it is, ≤ 60 characters
    * ("Acme — Industrial design studio"). Sub-pages use `%s · <name>`.
    */
-  title: "Bawaji Cricket Grounds — Premier Cricket Complex in Surat",
+  title: "J & S Cricket Ground — Cricket Ground in Icchapore, Surat",
   /** 120–160 characters, from the site's own copy (the hero's lead line). */
   description:
-    "Surat's premier cricket destination featuring 7 dedicated tournament grounds, high-lux floodlights for night cricket, and full match logistics in Bhatpore.",
+    "An open cricket ground on Hazira Road, Icchapore, Surat for matches, practice and local tournaments. Rated 4.4 from 254 Google reviews. Book on WhatsApp.",
   /** 5–8 phrases from the copy. */
   keywords: [
     "cricket ground surat",
-    "night cricket surat",
-    "bawaji cricket ground",
-    "cricket turf bhatpore",
+    "j&s cricket ground",
+    "cricket ground icchapore",
+    "cricket ground hazira road",
     "cricket tournament venue",
     "box cricket",
   ] as string[],
@@ -80,14 +80,14 @@ export const siteConfig = {
   ogImage: "/open-graph.png",
   /** Describes the share image for screen readers and when it fails to load. */
   ogImageAlt:
-    "Bawaji Cricket Grounds — Premier floodlit cricket grounds in Surat",
+    "J & S Cricket Ground — open cricket ground in Icchapore, Surat",
   /**
    * The site's real X/Twitter handle (`"@acme"`), or `undefined` — the
    * generator then omits the tags. Never invent one: it tags a stranger.
    */
   twitterHandle: undefined as string | undefined,
   /** Author / creator / publisher — the brand, not the agency. */
-  author: "Bawaji Cricket Grounds",
+  author: "J & S Cricket Ground",
   /** Browser theme-color (address bar / PWA) — the brand's ground. */
   themeColor: "#f3f5ef",
   /** The manifest and the PWA splash background. */
@@ -104,14 +104,15 @@ export const siteConfig = {
     /** Year founded, `YYYY` (or `YYYY-MM-DD`). */
     foundingDate: undefined as string | undefined,
     /** Public contact address. */
-    email: "hello@leeward.energy" as string | undefined,
+    email: undefined as string | undefined,
     /** International format: `+44 20 7946 0000`. */
     telephone: undefined as string | undefined,
     /** A street address, for a business people visit or that serves an area. */
     address: {
-      streetAddress: "Kaiwharf 14",
-      addressLocality: "Aarhus",
-      addressCountry: "DK",
+      streetAddress: "Hazira Rd, opp. Chamunda Temple, Icchapore",
+      addressLocality: "Surat",
+      addressRegion: "Gujarat",
+      addressCountry: "IN",
     } as
       | {
           streetAddress?: string;

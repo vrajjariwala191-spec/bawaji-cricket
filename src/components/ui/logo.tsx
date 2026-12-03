@@ -6,9 +6,9 @@ export interface LogoProps {
 }
 
 /**
- * Bawaji Cricket Ground brand logo mark & wordmark.
+ * J & S Cricket Ground brand logo mark & wordmark.
  */
-export const Logo = ({ className, title = "Bawaji Cricket Ground" }: LogoProps) => (
+export const Logo = ({ className, title = "J & S Cricket Ground" }: LogoProps) => (
   <div
     className={`inline-flex items-center gap-2.5 font-medium tracking-tight whitespace-nowrap ${
       className || ""
@@ -19,7 +19,7 @@ export const Logo = ({ className, title = "Bawaji Cricket Ground" }: LogoProps) 
       🏏
     </span>
     <span className="font-sans text-lg font-bold uppercase tracking-wider text-current">
-      Bawaji Cricket
+      J&amp;S Cricket
     </span>
   </div>
 );

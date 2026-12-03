@@ -7,34 +7,35 @@ import { PlateButton } from "@/components/ui/plate-button";
 import { SectionLabel } from "@/components/ui/section-label";
 import { useGsap } from "@/hooks/use-gsap";
 import { duration, EASE_ENTER, gsap } from "@/lib/gsap";
+import { contact } from "@/data/mocks/contact";
 
 export const SERVICES = [
   {
     icon: "/bawaji/flash.png",
-    tag: "Floodlit Venue",
-    title: "Best Night Cricket Grounds in Surat",
-    desc: "Bawaji Cricket Ground is renowned as one of Surat's premier destinations for night cricket. Equipped with high-quality floodlights and maintained for optimal visibility and performance, Bawaji provides a professional playing experience after sunset.",
+    tag: "Day Matches",
+    title: "Day Cricket Ground in Icchapore, Surat",
+    desc: "J & S Cricket Ground is an open, well-kept ground for day cricket on Hazira Road. Matches run from early morning until 7 PM, so every game is played in full daylight on a properly prepared pitch.",
     photo: "/bawaji/gallery/banner-02.webp",
   },
   {
     icon: "/bawaji/stadium.png",
-    tag: "7 Pitches Facility",
-    title: "One Location, Multiple Grounds",
-    desc: "At Bawaji Cricket Ground, players have access to multiple well-maintained cricket pitches all within the same location in Bhatpore. This unique setup allows for the simultaneous hosting of multiple games or events, making it ideal for tournaments or group outings.",
+    tag: "Practice Sessions",
+    title: "Practice Sessions & Friendly Games",
+    desc: "Teams and clubs use J & S Cricket Ground for regular practice and weekend friendlies. Players on Google describe it as a well-maintained ground suitable for local matches and practice.",
     photo: "/bawaji/gallery/bawaji-02.webp",
   },
   {
     icon: "/bawaji/cricket-bat.png",
     tag: "Match Bookings",
     title: "Ground Booking for Matches & Tournaments",
-    desc: "Tournament Hosting: Bawaji Cricket Ground frequently hosts cricket tournaments, leagues, and various local club matches. It accommodates both league-style and one-off matches, catering to clubs, corporate events, and cricket leagues looking for a reliable venue.",
+    desc: "Tournament Hosting: J & S Cricket Ground hosts local cricket tournaments and club matches. It accommodates both league-style and one-off matches, catering to clubs, corporate teams, and groups of friends looking for a reliable venue.",
     photo: "/bawaji/gallery/bawaji-01.webp",
   },
   {
     icon: "/bawaji/c1.png",
     tag: "Turnkey Logistics",
     title: "Event & Tournament Hosting Support",
-    desc: "Organizational Support: Ground management offers full logistical support for setting up events, including assistance with scheduling, refereeing and umpiring panels, and professional maintenance of the pitch between matches.",
+    desc: "Organizational Support: Ground management helps you set up your event, including match scheduling and maintenance of the pitch between matches.",
     photo: "/bawaji/gallery/banner-01.webp",
   },
 ];
@@ -124,7 +125,7 @@ export const ServicesSection = () => {
               </div>
 
               <PlateButton
-                href="https://wa.me/917698879775"
+                href={contact.whatsappHref}
                 arrow
                 className="w-full sm:w-auto self-end"
               >

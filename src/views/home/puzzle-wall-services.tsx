@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef } from "react";
+import { contact } from "@/data/mocks/contact";
 
 export const PuzzleWallServices = () => {
   const containerRef = useRef<HTMLElement>(null);
@@ -37,14 +38,14 @@ export const PuzzleWallServices = () => {
       dashMs: 1600,
       content: {
         title: "Everything you need for championship cricket.",
-        lead: "Bawaji Cricket Ground brings you Surat's premier floodlit night cricket, 7 tournament turf grounds, and complete match logistics.",
-        rating: "⭐ 4.9 · Surat's #1 Cricket Destination",
-        cta: { label: "Book on WhatsApp", href: "https://wa.me/917698879775" },
-        wallLabel: "Bawaji Cricket Services and Facilities",
+        lead: "J & S Cricket Ground brings you an open, well-kept ground in Icchapore, Surat for day matches, practice and local tournaments.",
+        rating: `⭐ ${contact.rating} · ${contact.reviews} Google reviews`,
+        cta: { label: "Book on WhatsApp", href: contact.whatsappHref },
+        wallLabel: "J & S Cricket Services and Facilities",
         progress: "{n} of 6 services placed · scroll to finish",
-        note: "7 dedicated tournament cricket grounds in Bhatpore, Surat",
+        note: "Hazira Rd, opp. Chamunda Temple, Icchapore, Surat",
         hint: "Your match fits here",
-        share: { label: "Book on WhatsApp", sub: "Instant slot confirmation", href: "https://wa.me/917698879775" },
+        share: { label: "Book on WhatsApp", sub: "Quick slot confirmation", href: contact.whatsappHref },
         pieces: [
           {
             key: "ines",
@@ -54,8 +55,8 @@ export const PuzzleWallServices = () => {
             photo: "/bawaji/gallery/banner-02.webp",
             img: { x: 0, y: -20, size: 466 },
             under: "#1e3a2b",
-            chip: "Night Cricket · Floodlit Ground",
-            alt: "Bawaji Cricket Ground night match under floodlights",
+            chip: "Day Matches · Open Ground",
+            alt: "Cricket match in progress",
           },
           {
             key: "corvo",
@@ -64,9 +65,9 @@ export const PuzzleWallServices = () => {
             edges: [0, -1, -1, -1],
             fill: "tomato",
             text: "white",
-            quote: "Equipped with high-intensity floodlight towers for optimal ball tracking after sunset. Built for premier night cricket tournaments.",
-            name: "Best Night Cricket in Surat",
-            role: "500+ Lux LED Floodlights · 70m Boundary",
+            quote: "Open from early morning until 7 PM. Play full-length games in daylight, with the morning slots the most popular.",
+            name: "Day Cricket in Icchapore",
+            role: "Open till 7 PM · Hazira Road",
           },
           {
             key: "tomas",
@@ -76,8 +77,8 @@ export const PuzzleWallServices = () => {
             photo: "/bawaji/gallery/bawaji-02.webp",
             img: { x: -30, y: -20, size: 466 },
             under: "#1e3a2b",
-            chip: "7 Pitches · Bhatpore Complex",
-            alt: "Multiple tournament cricket pitches at Bawaji Grounds",
+            chip: "Icchapore · Hazira Road",
+            alt: "Cricket ground outfield",
           },
           {
             key: "reyna",
@@ -86,9 +87,9 @@ export const PuzzleWallServices = () => {
             edges: [-1, -1, 0, 0],
             fill: "cobalt",
             text: "white",
-            quote: "Access to multiple well-maintained cricket pitches within one complex. Ideal for simultaneous league matches and corporate outings.",
-            name: "One Location, 7 Grounds",
-            role: "Red & Black Soil Turf Wickets",
+            quote: "Well-maintained cricket ground suitable for local matches and practice. Rated 4.4 by players on Google.",
+            name: "Rated 4.4 on Google",
+            role: "254 Google Reviews",
           },
           {
             key: "dara",
@@ -97,9 +98,9 @@ export const PuzzleWallServices = () => {
             edges: [1, 1, 0, 1],
             fill: "lime",
             text: "ink",
-            quote: "Complete tournament hosting: digital live scoring, panel umpires, leather balls, and pitch preparation between matches.",
+            quote: "Tournament hosting for local clubs and corporate teams, with match scheduling and pitch preparation between games.",
             name: "Tournament Hosting & Support",
-            role: "Turnkey Umpiring & Scoring Support",
+            role: "Club & Corporate Tournaments",
           },
         ],
         slot: { col: 2, row: 1, edges: [-1, 0, 0, -1] },
@@ -854,16 +855,16 @@ export const PuzzleWallServices = () => {
               Everything you need for championship cricket.
             </h2>
             <p className="pw-lead max-w-2xl text-base md:text-lg text-[#13241b]/70 leading-relaxed">
-              Bawaji Cricket Ground brings you Surat&apos;s premier floodlit night cricket, 7 tournament turf grounds, and complete match logistics.
+              J & S Cricket Ground brings you an open, well-kept ground in Icchapore, Surat for day matches, practice and local tournaments.
             </p>
           </div>
           <div className="pw-actions flex flex-col items-start md:items-end gap-3 shrink-0">
             <p className="pw-rating font-medium text-sm md:text-base text-[#13241b]">
-              ⭐ 4.9 · Surat&apos;s #1 Cricket Destination
+              ⭐ {contact.rating} · {contact.reviews} Google reviews
             </p>
             <a
               className="pw-cta relative inline-flex items-center gap-3 rounded-full bg-[#13241b] px-6 py-3.5 text-[#f3f5ef] font-medium text-sm md:text-base no-underline transition-all hover:bg-[#1e3a2b]"
-              href="https://wa.me/917698879775"
+              href={contact.whatsappHref}
             >
               <span className="pw-cta-label">Book on WhatsApp</span>
               <span className="pw-cta-ico block size-3 shrink-0" aria-hidden="true">
@@ -900,7 +901,7 @@ export const PuzzleWallServices = () => {
           {/* Footer row */}
           <div className="pw-foot mt-10 flex flex-col justify-between gap-3 text-xs md:text-sm text-[#13241b]/60 sm:flex-row">
             <p className="pw-progress font-mono font-medium">5 of 6 services placed · scroll to finish</p>
-            <p className="pw-note">7 dedicated tournament cricket grounds in Bhatpore, Surat</p>
+            <p className="pw-note">Hazira Rd, opp. Chamunda Temple, Icchapore, Surat</p>
           </div>
         </div>
       </div>

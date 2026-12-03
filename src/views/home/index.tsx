@@ -19,7 +19,7 @@ import { PuzzleWallServices } from "./puzzle-wall-services";
 import { WhatWeDo } from "./what-we-do";
 
 /**
- * Home View — features the First Page (Headline Gallery for Bawaji Cricket Ground),
+ * Home View — features the First Page (Headline Gallery for J & S Cricket Ground),
  * followed by the full Leeward design system sections with all animations:
  * - What We Do (three lines with inline photos, darkening line-by-line)
  * - Process (one field, start to finish — pinned time-lapse with square-module choreography)
@@ -41,7 +41,7 @@ export const HomeView = ({
       <main className="relative min-h-lvh w-full">
         <SiteHeader nav={siteNav} cta={headerCta} ctaCompact={headerCtaCompact} menu={siteMenu} />
 
-        {/* First Page: Headline Gallery (Bawaji Cricket Ground) */}
+        {/* First Page: Headline Gallery (J & S Cricket Ground) */}
         <HeadlineGallery />
 
         {/* Optional Leeward Original Hero if toggled */}

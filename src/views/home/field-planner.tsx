@@ -58,7 +58,7 @@ const VALUE_TOP = fl(11, 12, 12, 12);
 const CTA_TOP = fl(31, 32, 32, 32);
 
 /**
- * 04 Landowners · Field planner adapted for Bawaji Cricket Grounds match booking.
+ * 04 Landowners · Field planner adapted for J & S Cricket Ground match booking.
  */
 export const FieldPlanner = ({ content }: FieldPlannerProps) => {
   const ref = useRef<HTMLElement>(null);
@@ -167,7 +167,7 @@ export const FieldPlanner = ({ content }: FieldPlannerProps) => {
           className="glass-light absolute border border-on-dark/50 px-10 py-6 text-body-s text-ink whitespace-nowrap"
           style={{ left: x(ORIGIN), top: y(TAG_TOP) }}
         >
-          {overs} Overs Match · Floodlit Pitch
+          {overs} Overs Match · Day Slot
         </p>
       </div>
 

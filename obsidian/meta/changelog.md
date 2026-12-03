@@ -1,6 +1,6 @@
 ---
 tags: [meta, changelog]
-updated: 2026-11-09
+updated: 2026-12-03
 ---
 
 # Changelog
@@ -15,6 +15,13 @@ remembering. Routine commits do not need an entry.
 For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
+
+## 2026-12-03 — Rebrand: Bawaji → J & S Cricket Ground, Icchapore
+
+- All copy, metadata (`src/lib/site.ts`, page titles), logo wordmark and alt text now name **J & S Cricket Ground** (Hazira Rd, opp. Chamunda Temple, Icchapore, Surat).
+- Claims made accurate to the Google listing: one open ground, day matches until 7 PM, 4.4★ from 254 Google reviews. The 7-grounds, floodlight/night-cricket and "4.9 · #1" claims are gone.
+- Contact details live in one file, `src/data/mocks/contact.ts`. **Phone, WhatsApp and email are placeholders** until the client supplies them.
+- The footer lead says the photos are illustrative stock images. The image folder is still `public/bawaji/` (paths only, not shown to visitors).
 
 ## 2026-11-09 — The Kelder grid (ADR-0035)
 

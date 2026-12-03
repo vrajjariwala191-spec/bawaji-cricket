@@ -31,7 +31,7 @@ export interface SiteHeaderProps {
  */
 export const SiteHeader = ({ nav, cta, ctaCompact, current, menu }: SiteHeaderProps) => (
   <HeaderShell className="fixed inset-x-0 top-0 z-20 flex h-header items-center justify-between px-margin data-solid:shadow-[0_var(--spacing)_0_var(--line)] data-solid:bg-page">
-    <Link href="/" aria-label="Bawaji Cricket Ground — home" data-cursor-plain className="text-ink">
+    <Link href="/" aria-label="J & S Cricket Ground — home" data-cursor-plain className="text-ink">
       <Logo className="inline-flex" />
     </Link>
     <nav aria-label="Main" className="absolute left-1/2 top-1/2 hidden -translate-1/2 lg:block">

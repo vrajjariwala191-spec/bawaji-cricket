@@ -12,22 +12,23 @@ import {
   siteMenu,
   siteFooter,
 } from "@/data/mocks/site";
+import { contact, whatsappWith } from "@/data/mocks/contact";
 
 const ABOUT_IMAGES = [
   {
     src: "/bawaji/gallery/bawaji-01.webp",
-    alt: "Bawaji Cricket Ground match view",
-    label: "Main Stadium",
+    alt: "Cricket match on an open ground",
+    label: "Main Ground",
   },
   {
     src: "/bawaji/gallery/banner-02.webp",
-    alt: "Night cricket match floodlights",
-    label: "Floodlit Night Grounds",
+    alt: "Cricket match in progress",
+    label: "Match Day",
   },
   {
     src: "/bawaji/gallery/bawaji-02.webp",
-    alt: "Multiple grounds overview",
-    label: "7 Pitches Complex",
+    alt: "Cricket ground outfield overview",
+    label: "Open Outfield",
   },
   {
     src: "/bawaji/gallery/cricket-03.webp",
@@ -61,20 +62,20 @@ export const AboutView = () => {
               </h1>
 
               <p className="mt-8 text-body-l leading-relaxed text-ink/90">
-                Welcome to <strong className="font-semibold text-ink">Bawaji Cricket Ground</strong>, Surat&apos;s premier destination for cricket enthusiasts of all levels!
+                Welcome to <strong className="font-semibold text-ink">J &amp; S Cricket Ground</strong>, Icchapore&apos;s open cricket ground for players of all levels!
               </p>
 
               <p className="mt-4 text-body-m leading-relaxed text-muted">
-                Located in the heart of Surat near Tapovan Farms, Bhatpore, Bawaji Cricket Ground is more than just a playing field—it&apos;s a vibrant hub for the cricket community.
+                Located on Hazira Road, opposite Chamunda Temple in Icchapore, Surat, J &amp; S Cricket Ground is more than just a playing field—it&apos;s a hub for the local cricket community, rated {contact.rating} from {contact.reviews} Google reviews.
               </p>
 
               <p className="mt-4 text-body-m leading-relaxed text-muted">
-                Our facility is dedicated to providing a high-quality experience for players and spectators alike, with services that range from hosting thrilling night tournaments to supporting individual matches and practice sessions.
+                Our facility is dedicated to providing a high-quality experience for players and spectators alike, with services that range from hosting local tournaments to supporting individual matches and practice sessions, from early morning until {contact.closes}.
               </p>
 
               <div className="mt-10 flex flex-wrap items-center gap-4">
                 <a
-                  href="https://wa.me/917698879775?text=Hi%20Bawaji%20Cricket%20Ground!%20I%20would%20like%20to%20know%20more%20about%20your%20facilities."
+                  href={whatsappWith("Hi J & S Cricket Ground! I would like to know more about your facilities.")}
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 rounded-xl bg-deep px-6 py-3.5 text-body-s font-medium text-white transition-colors hover:bg-deep-2"
@@ -126,24 +127,24 @@ export const AboutView = () => {
           {/* Quick Metrics */}
           <div className="mt-20 grid grid-cols-2 gap-4 border-t border-line pt-12 sm:grid-cols-4">
             <div className="rounded-2xl border border-line bg-surface p-6">
-              <span className="text-body-s uppercase tracking-wider text-muted">Complex</span>
-              <p className="mt-2 text-h2 font-medium text-ink">7</p>
-              <p className="mt-1 text-body-s text-muted">Dedicated Cricket Grounds</p>
+              <span className="text-body-s uppercase tracking-wider text-muted">Rating</span>
+              <p className="mt-2 text-h2 font-medium text-ink">{contact.rating}</p>
+              <p className="mt-1 text-body-s text-muted">On Google</p>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-6">
-              <span className="text-body-s uppercase tracking-wider text-muted">Lighting</span>
-              <p className="mt-2 text-h2 font-medium text-ink">500+</p>
-              <p className="mt-1 text-body-s text-muted">Lux LED Floodlights</p>
+              <span className="text-body-s uppercase tracking-wider text-muted">Reviews</span>
+              <p className="mt-2 text-h2 font-medium text-ink">{contact.reviews}</p>
+              <p className="mt-1 text-body-s text-muted">Google Reviews</p>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-6">
-              <span className="text-body-s uppercase tracking-wider text-muted">Dimensions</span>
-              <p className="mt-2 text-h2 font-medium text-ink">70m</p>
-              <p className="mt-1 text-body-s text-muted">Boundary Perimeters</p>
+              <span className="text-body-s uppercase tracking-wider text-muted">Hours</span>
+              <p className="mt-2 text-h2 font-medium text-ink">{contact.closes}</p>
+              <p className="mt-1 text-body-s text-muted">Open Until</p>
             </div>
             <div className="rounded-2xl border border-line bg-surface p-6">
               <span className="text-body-s uppercase tracking-wider text-muted">Location</span>
               <p className="mt-2 text-title-l font-medium text-ink">Surat</p>
-              <p className="mt-1 text-body-s text-muted">Nr Tapovan Farms, Bhatpore</p>
+              <p className="mt-1 text-body-s text-muted">Opp. Chamunda Temple, Icchapore</p>
             </div>
           </div>
         </div>

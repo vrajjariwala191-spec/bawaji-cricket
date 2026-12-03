@@ -3,12 +3,12 @@
 import { useEffect, useRef } from "react";
 
 /**
- * Headline Gallery section — Bawaji Cricket Ground Edition.
+ * Headline Gallery section — J & S Cricket Ground Edition.
  *
  * Full-screen hero section on a cobalt field: condensed headline
  * "A [cricket photo] WORLD-CLASS / CRICKET [cricket photo] / GROUND"
  * with tilted polaroids, aside paragraph with animated "↳ OUR SERVICES" link,
- * and wide panoramic banner carousel with cricket ground action under floodlights.
+ * and wide panoramic banner carousel with cricket ground action.
  */
 export const HeadlineGallery = () => {
   const rootRef = useRef<HTMLElement>(null);
@@ -916,7 +916,7 @@ export const HeadlineGallery = () => {
                       className="hg__slot hg__slot--dinner"
                       tabIndex={0}
                       role="img"
-                      aria-label="Match underway at Bawaji Cricket Ground"
+                      aria-label="Match underway at J & S Cricket Ground"
                     >
                       <span className="hg__photo" data-tilt="-6">
                         <img
@@ -925,7 +925,7 @@ export const HeadlineGallery = () => {
                           width={720}
                           height={538}
                           alt=""
-                          data-alt="Match underway at Bawaji Cricket Ground"
+                          data-alt="Match underway at J & S Cricket Ground"
                         />
                         <img
                           className="hg__layer"
@@ -959,7 +959,7 @@ export const HeadlineGallery = () => {
                       className="hg__slot hg__slot--hotel"
                       tabIndex={0}
                       role="img"
-                      aria-label="Night cricket match under floodlights at Bawaji"
+                      aria-label="Cricket match in progress"
                     >
                       <span className="hg__photo" data-tilt="7">
                         <img
@@ -968,7 +968,7 @@ export const HeadlineGallery = () => {
                           width={720}
                           height={538}
                           alt=""
-                          data-alt="Night cricket match under floodlights at Bawaji"
+                          data-alt="Cricket match in progress"
                         />
                         <img
                           className="hg__layer"
@@ -976,7 +976,7 @@ export const HeadlineGallery = () => {
                           width={720}
                           height={538}
                           alt=""
-                          data-alt="Floodlit cricket stadium during evening tournament"
+                          data-alt="Cricket ground during a tournament match"
                         />
                         <img
                           className="hg__layer"
@@ -997,7 +997,7 @@ export const HeadlineGallery = () => {
 
               <div className="hg__aside">
                 <p className="hg__lede">
-                  Cricket is not just a sport, it&apos;s joy of life. Bawaji Cricket Ground offers 7 dedicated floodlit grounds near Tapovan Farms in Surat for unforgettable day and night matches.
+                  Cricket is not just a sport, it&apos;s joy of life. J &amp; S Cricket Ground is an open ground on Hazira Road, Icchapore, Surat, for matches from early morning until 7 PM.
                 </p>
                 <a
                   className="hg__link"
@@ -1030,7 +1030,7 @@ export const HeadlineGallery = () => {
               className="hg__band"
               role="region"
               aria-roledescription="carousel"
-              aria-label="Bawaji Cricket Grounds"
+              aria-label="J & S Cricket Ground"
             >
               <div className="hg__band-media">
                 <div
@@ -1043,7 +1043,7 @@ export const HeadlineGallery = () => {
                     src="/bawaji/gallery/banner-01.webp"
                     width={1584}
                     height={672}
-                    alt="Panoramic view of Bawaji Cricket Grounds with multiple pitches at Bhatpore"
+                    alt="Panoramic view of a cricket ground and outfield"
                   />
                 </div>
                 <div
@@ -1056,7 +1056,7 @@ export const HeadlineGallery = () => {
                     src="/bawaji/gallery/banner-02.webp"
                     width={1584}
                     height={672}
-                    alt="Night cricket tournament under high-intensity floodlights"
+                    alt="Cricket tournament match in progress"
                   />
                 </div>
                 <div
@@ -1069,30 +1069,30 @@ export const HeadlineGallery = () => {
                     src="/bawaji/gallery/banner-03.webp"
                     width={1584}
                     height={672}
-                    alt="Championship cricket match and outfield at Bawaji Cricket Ground"
+                    alt="Cricket match and outfield"
                   />
                 </div>
               </div>
               <div className="hg__captions" aria-hidden="true">
                 <p className="hg__caption">
-                  7 DEDICATED CRICKET GROUNDS AT ONE LOCATION IN BHATPORE, SURAT.
+                  AN OPEN CRICKET GROUND ON HAZIRA ROAD, ICCHAPORE, SURAT.
                 </p>
                 <p className="hg__caption">
-                  HIGH-INTENSITY FLOODLIGHTS FOR ELECTRIFYING NIGHT CRICKET MATCHES.
+                  DAY MATCHES FROM EARLY MORNING UNTIL 7 PM.
                 </p>
                 <p className="hg__caption">
-                  HOSTING CORPORATE LEAGUES, CLUB CUPS AND TOURNAMENTS WITH CRICHEROES SCORING.
+                  RATED 4.4 FROM 254 GOOGLE REVIEWS.
                 </p>
               </div>
               <ol className="hg__sr">
                 <li>
-                  Slide 1 of 3: 7 dedicated cricket grounds at one location in Bhatpore, Surat.
+                  Slide 1 of 3: An open cricket ground on Hazira Road, Icchapore, Surat.
                 </li>
                 <li>
-                  Slide 2 of 3: High-intensity floodlights for electrifying night cricket matches.
+                  Slide 2 of 3: Day matches from early morning until 7 PM.
                 </li>
                 <li>
-                  Slide 3 of 3: Hosting corporate leagues, club cups and tournaments with CricHeroes scoring.
+                  Slide 3 of 3: Rated 4.4 from 254 Google reviews.
                 </li>
               </ol>
               <div

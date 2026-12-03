@@ -3,9 +3,9 @@ import { ServicesView } from "@/views/services";
 import { generateMetadata } from "@/utils/seo/generate-page-metadata";
 
 export const metadata: Metadata = generateMetadata({
-  title: "Our Services — Bawaji Cricket Ground",
+  title: "Our Services — J & S Cricket Ground",
   description:
-    "Night cricket floodlit grounds, multiple grounds in one location, tournament hosting, and event support in Bhatpore, Surat.",
+    "Day matches, practice sessions, ground booking for matches and tournaments, and event support in Icchapore, Surat.",
   url: "/services",
 });
 
