@@ -6,7 +6,6 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 
 import { ArrowIcon } from "@/components/ui/arrow-icon";
-import { FilmLoop } from "@/components/ui/film-loop";
 import { LiveDot } from "@/components/ui/live-dot";
 import { Logo } from "@/components/ui/logo";
 import { ModuleLink } from "@/components/ui/module-link";
@@ -120,8 +119,6 @@ export const SiteFooter = ({ content, figma }: SiteFooterProps) => {
       <div aria-hidden="true" data-photo className="absolute inset-0">
         <div className="bp-crop absolute" style={cropVars}>
           <Image src={content.photo} alt="" fill sizes="(max-width: 560px) 460vw, (max-width: 768px) 175vw, 130vw" />
-          {/* Clear until it has a frame, over the poster. Motion off stays on the poster. */}
-          <FilmLoop src={content.film} lazy />
         </div>
       </div>
       <div

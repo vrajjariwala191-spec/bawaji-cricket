@@ -30,21 +30,21 @@ export const siteMenu = {
       label: "About Us",
       caption: "Icchapore's open cricket ground",
       href: "/about",
-      photo: "/bawaji/gallery/bawaji-01.webp",
+      photo: "/ground/match-day.webp",
     },
     {
       number: "02",
       label: "Our Services",
       caption: "Day matches, practice & tournaments",
       href: "/#services",
-      photo: "/bawaji/gallery/banner-02.webp",
+      photo: "/ground/boundary-run.webp",
     },
     {
       number: "03",
       label: "Match Day",
       caption: "One match, start to finish",
       href: "/#process",
-      photo: "/bawaji/gallery/banner-01.webp",
+      photo: "/ground/ground-panorama.webp",
     },
   ],
   /** 390: under the tiles. */
@@ -89,6 +89,5 @@ export const siteFooter = {
     address: contact.address,
     email: contact.email,
   },
-  photo: "/assets/footer/footer-poster.webp",
-  film: "/assets/footer/footer-loop.mp4",
+  photo: "/ground/footer.webp",
 } as const;

@@ -921,7 +921,7 @@ export const HeadlineGallery = () => {
                       <span className="hg__photo" data-tilt="-6">
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/bawaji-01.webp"
+                          src="/ground/match-day.webp"
                           width={720}
                           height={538}
                           alt=""
@@ -929,7 +929,7 @@ export const HeadlineGallery = () => {
                         />
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/cricket-03.webp"
+                          src="/ground/batting.webp"
                           width={720}
                           height={538}
                           alt=""
@@ -937,7 +937,7 @@ export const HeadlineGallery = () => {
                         />
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/cricket-05.webp"
+                          src="/ground/bowling.webp"
                           width={720}
                           height={538}
                           alt=""
@@ -964,7 +964,7 @@ export const HeadlineGallery = () => {
                       <span className="hg__photo" data-tilt="7">
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/bawaji-02.webp"
+                          src="/ground/outfield.webp"
                           width={720}
                           height={538}
                           alt=""
@@ -972,19 +972,19 @@ export const HeadlineGallery = () => {
                         />
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/cricket-02.webp"
+                          src="/ground/keeper.webp"
                           width={720}
                           height={538}
                           alt=""
-                          data-alt="Cricket ground during a tournament match"
+                          data-alt="Wicketkeeper and batter at the crease"
                         />
                         <img
                           className="hg__layer"
-                          src="/bawaji/gallery/cricket-04.webp"
+                          src="/ground/tournament.webp"
                           width={720}
                           height={538}
                           alt=""
-                          data-alt="Match cricket ball on tournament pitch"
+                          data-alt="Tournament team with their trophies"
                         />
                       </span>
                     </span>
@@ -1040,7 +1040,7 @@ export const HeadlineGallery = () => {
                   aria-label="1 of 3"
                 >
                   <img
-                    src="/bawaji/gallery/banner-01.webp"
+                    src="/ground/ground-panorama.webp"
                     width={1584}
                     height={672}
                     alt="Panoramic view of a cricket ground and outfield"
@@ -1053,7 +1053,7 @@ export const HeadlineGallery = () => {
                   aria-label="2 of 3"
                 >
                   <img
-                    src="/bawaji/gallery/banner-02.webp"
+                    src="/ground/boundary-run.webp"
                     width={1584}
                     height={672}
                     alt="Cricket tournament match in progress"
@@ -1066,7 +1066,7 @@ export const HeadlineGallery = () => {
                   aria-label="3 of 3"
                 >
                   <img
-                    src="/bawaji/gallery/banner-03.webp"
+                    src="/ground/boundary-rope.webp"
                     width={1584}
                     height={672}
                     alt="Cricket match and outfield"

@@ -16,6 +16,11 @@ For *why* the conventions are what they are, see [[decisions-log]].
 
 ---
 
+## 2026-12-03 — Real J & S photos
+
+- Photos now come from `public/ground/` (J & S's Google Maps photos, uploaded by their contributors: **ask J & S's permission before launch**). `public/bawaji/` is gone; the service icons moved to `public/ground/icons/`.
+- Footer: a still J & S photo, no film (`site-footer.tsx` no longer renders `FilmLoop`). `public/open-graph.png` is a J & S share card, not the Leeward one.
+
 ## 2026-12-03 — Rebrand: Bawaji → J & S Cricket Ground, Icchapore
 
 - All copy, metadata (`src/lib/site.ts`, page titles), logo wordmark and alt text now name **J & S Cricket Ground** (Hazira Rd, opp. Chamunda Temple, Icchapore, Surat).

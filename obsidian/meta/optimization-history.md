@@ -36,6 +36,13 @@ Hosted on a temporary Vercel copy (`opt-leeward`), 3 runs each:
 | Process bar: direct style writes | same trace (CSSPlugin unit conversion, ~300 ms) | in the row above |
 | Stage photos decoded ahead | hosted scroll: 51–58 ms `gpu / raster` frame at a stage change, 2/3 runs | hosted phone smooth → **ideal 3/3** (max 33.7 ms, ≤ 0.5 %) |
 
+### Content change — 2026-12-03 (J & S rebrand, not an optimization pass)
+
+| change | blamed by | before → after |
+|---|---|---|
+| Footer: the stock `footer-loop.mp4` film removed; the footer is a still J & S photo (`/ground/footer.webp`, 1920×1152, 91 KB) | content: the wind-turbine film didn't fit the client | **not measured**. One lazy video fewer; re-run `qa:lh` / `qa:scroll` before the next pass |
+| Photos: the stock `public/bawaji/gallery/*` swapped for J & S photos in `public/ground/` (webp q78, same sizes as the slots they replace, 45–179 KB) | content | **not measured** |
+
 ## Tried and reverted / didn't help
 
 - Square layers (`will-change: opacity`), `contain: strict`, hiding the tiles, dropping the square backgrounds: no effect in the frame A/B. Only removing the squares helped, because it also removed layout work from the forced recalcs above.

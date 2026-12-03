@@ -15,32 +15,32 @@ import { contact, whatsappWith } from "@/data/mocks/contact";
 
 const SERVICES_LIST = [
   {
-    icon: "/bawaji/flash.png",
+    icon: "/ground/icons/flash.png",
     tag: "Day Matches",
     title: "DAY CRICKET GROUND IN ICCHAPORE, SURAT",
     desc: "J & S Cricket Ground is an open, well-kept ground for day cricket on Hazira Road. Matches run from early morning until 7 PM, so whether it's a casual game with friends or an intense tournament fixture, you play in full daylight on a properly prepared pitch.",
-    photo: "/bawaji/gallery/banner-02.webp",
+    photo: "/ground/boundary-run.webp",
   },
   {
-    icon: "/bawaji/stadium.png",
+    icon: "/ground/icons/stadium.png",
     tag: "Practice Sessions",
     title: "PRACTICE SESSIONS & FRIENDLY GAMES",
     desc: "Teams and clubs use J & S Cricket Ground for regular practice and weekend friendlies. Players on Google describe it as a well-maintained ground suitable for local matches and practice, rated 4.4 from 254 reviews.",
-    photo: "/bawaji/gallery/bawaji-02.webp",
+    photo: "/ground/outfield.webp",
   },
   {
-    icon: "/bawaji/cricket-bat.png",
+    icon: "/ground/icons/cricket-bat.png",
     tag: "Match Bookings",
     title: "GROUND BOOKING FOR MATCHES AND TOURNAMENTS",
     desc: "Tournament Hosting: J & S Cricket Ground hosts local cricket tournaments and club matches. It accommodates both league-style and one-off matches, catering to clubs, corporate teams, and groups of friends looking for a reliable venue in Icchapore.",
-    photo: "/bawaji/gallery/bawaji-01.webp",
+    photo: "/ground/tournament.webp",
   },
   {
-    icon: "/bawaji/c1.png",
+    icon: "/ground/icons/c1.png",
     tag: "Turnkey Logistics",
     title: "EVENT HOSTING SUPPORT",
     desc: "Organizational Support: Ground management helps you set up your event, including match scheduling and maintenance of the pitch between matches.",
-    photo: "/bawaji/gallery/banner-01.webp",
+    photo: "/ground/ground-panorama.webp",
   },
 ];
 

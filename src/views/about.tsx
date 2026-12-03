@@ -16,22 +16,22 @@ import { contact, whatsappWith } from "@/data/mocks/contact";
 
 const ABOUT_IMAGES = [
   {
-    src: "/bawaji/gallery/bawaji-01.webp",
+    src: "/ground/match-day.webp",
     alt: "Cricket match on an open ground",
     label: "Main Ground",
   },
   {
-    src: "/bawaji/gallery/banner-02.webp",
+    src: "/ground/boundary-run.webp",
     alt: "Cricket match in progress",
     label: "Match Day",
   },
   {
-    src: "/bawaji/gallery/bawaji-02.webp",
+    src: "/ground/outfield.webp",
     alt: "Cricket ground outfield overview",
     label: "Open Outfield",
   },
   {
-    src: "/bawaji/gallery/cricket-03.webp",
+    src: "/ground/batting.webp",
     alt: "Batsman playing drive shot",
     label: "Tournament Turf",
   },

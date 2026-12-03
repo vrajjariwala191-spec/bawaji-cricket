@@ -2,7 +2,7 @@
 
 import { contact } from "./contact";
 
-const POSTER = "/bawaji/gallery/banner-02.webp";
+const POSTER = "/ground/boundary-run.webp";
 const PHOTO_ASPECT = 1920 / 1200;
 const HERO_FILM = {
   src: "/assets/home-hero/hero-loop.mp4",
@@ -37,17 +37,17 @@ export const homeWhatWeDo = {
     {
       before: ["We curate turf", "for"],
       after: "cricketers,",
-      photo: { src: "/bawaji/gallery/bawaji-01.webp", shape: "pill" },
+      photo: { src: "/ground/match-day.webp", shape: "pill" },
     },
     {
       before: ["run day matches", "from"],
       after: "sunrise,",
-      photo: { src: "/bawaji/gallery/banner-02.webp", shape: "rect" },
+      photo: { src: "/ground/boundary-run.webp", shape: "rect" },
     },
     {
       before: ["and host tournaments", "in"],
       after: "Icchapore.",
-      photo: { src: "/bawaji/gallery/cricket-03.webp", shape: "circle" },
+      photo: { src: "/ground/batting.webp", shape: "circle" },
     },
   ],
 } as const;
@@ -58,26 +58,26 @@ export const homeProcess = {
   stages: [
     {
       name: "Pitch",
-      photo: "/bawaji/gallery/bawaji-01.webp",
+      photo: "/ground/match-day.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
       text: "The wicket is rolled and marked before every booking, prepped for reliable match bounce.",
     },
     {
       name: "Setup",
-      photo: "/bawaji/gallery/banner-02.webp",
+      photo: "/ground/boundary-run.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
       text: "Stumps, boundary markers and the outfield are set before the first ball is bowled.",
     },
     {
       name: "Play",
-      photo: "/bawaji/gallery/cricket-05.webp",
+      photo: "/ground/bowling.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
       text: "Toss, scoring and full-length games for clubs, friends and tournaments, from early morning until 7 PM.",
       breaks: { xl: ["Toss, scoring"], lg: ["Toss, scoring"] },
     },
     {
       name: "Care",
-      photo: "/bawaji/gallery/banner-01.webp",
+      photo: "/ground/pitch-roller.webp",
       crop: { wide: [0, 0, 100, 100], base: [-50, 0, 200, 100] },
       text: "After play the turf is watered and rolled, so the ground stays in good match condition.",
     },
@@ -104,12 +104,12 @@ export const homeNeighbours = {
   birds: {
     title: "Early starts, full days.",
     text: "Open from early morning until 7 PM. The morning slots are the busiest, so book ahead.",
-    photo: "/bawaji/gallery/banner-02.webp",
+    photo: "/ground/boundary-run.webp",
   },
   village: {
     title: "Rated 4.4 by players.",
     text: "254 Google reviews call it a well-maintained ground for local matches and practice.",
-    photo: "/bawaji/gallery/bawaji-02.webp",
+    photo: "/ground/outfield.webp",
   },
   distance: {
     title: "Icchapore, on Hazira Road.",
